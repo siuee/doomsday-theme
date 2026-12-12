@@ -37,3 +37,9 @@ bash build.sh        # creates dist/DoomsdayTheme.apk, signed with a local keyst
 
 ## License
 Code: MIT. Artwork: see [NOTICE.md](NOTICE.md).
+
+## Troubleshooting
+- **"Install blocked"**: allow installs from the app you opened the APK with (Settings > Apps > Special access > Install unknown apps).
+- **Play Protect warning**: choose "Install anyway". The app is not on the Play Store.
+- **Wallpaper preview is black**: close the preview, reopen Doomsday Theme and tap Apply live wallpaper again.
+- **System colors did not turn green**: Wallpaper & style > Colors > Wallpaper colors, pick the green swatch.
