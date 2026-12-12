@@ -85,22 +85,28 @@ public class DoomSetupActivity extends Activity {
         col.addView(text("Revolving Avengers ring, drifting fog, wind-blown embers and a flying cloak. "
             + "Choose \"Home and lock screen\" when Android asks.", 13, DIM, false), lp(8));
 
-        col.addView(text("Step 2", 13, DIM, true), lp(26));
-        col.addView(button("Turn on dark theme", false, new View.OnClickListener() {
-            public void onClick(View v) { open(Settings.ACTION_DISPLAY_SETTINGS); }
+        col.addView(text("Step 2: dark theme and green icons", 13, DIM, true), lp(26));
+        col.addView(button("Set up automatically", false, new View.OnClickListener() {
+            public void onClick(View v) { autoSetup(); }
         }), lp(6));
+        col.addView(text("Android does not let an app change these directly, so a small setup helper (an accessibility service) "
+            + "taps the Settings screens for you: dark theme on, Wallpaper & style > Icons > Minimal. "
+            + "It acts only while you run this, never reads or sends your data, and this app has no internet permission. "
+            + "First time: tap the button, switch on \"Doomsday setup helper\" in Accessibility, come back and tap again. "
+            + "On Android 13+, if the switch is greyed out, open App info > \u22ee > Allow restricted settings first.", 12, DIM, false), lp(8));
 
-        col.addView(text("Step 3 (Pixel and Android 12+)", 13, DIM, true), lp(26));
-        col.addView(text("The wallpaper hands Android a Doom-green palette, so menus and Quick Settings turn green by themselves. "
-            + "If yours stays another color:\n"
-            + "• Long-press the home screen → Wallpaper & style → Colors → Wallpaper colors, and pick the green swatch.\n"
-            + "• In the same screen, turn on Themed icons for green app icons.", 14, 0xFFCFE3B0, false), lp(6));
+        col.addView(text("Manual alternative", 13, DIM, true), lp(26));
+        col.addView(text("• Settings > Display > Dark theme.\n"
+            + "• Long-press the home screen > Wallpaper & style > Icons > Minimal.\n"
+            + "• Wallpaper & style > Colors > Wallpaper colors > pick the green swatch.", 14, 0xFFCFE3B0, false), lp(6));
 
-        col.addView(text("Android does not let any app change the launcher layout, icon pack or system sounds, "
-            + "so those stay under your control in Settings.", 12, DIM, false), lp(26));
+        col.addView(text("The DOOM letter layout of the home screen needs a computer: see the README (doomsday_setup script).", 12, DIM, false), lp(26));
 
         sv.addView(outer, new ScrollView.LayoutParams(-1, -2));
         setContentView(sv);
+
+        String task = getIntent().getStringExtra("run");
+        if (task != null && DoomHelperService.inst != null) DoomHelperService.inst.run(task);
 
         // First launch: go straight to the wallpaper preview so the user only has to tap "Set wallpaper".
         android.content.SharedPreferences sp = getSharedPreferences("doom", MODE_PRIVATE);
@@ -115,6 +121,12 @@ public class DoomSetupActivity extends Activity {
             android.app.WallpaperInfo i = WallpaperManager.getInstance(this).getWallpaperInfo();
             return i != null && getPackageName().equals(i.getPackageName());
         } catch (Exception e) { return false; }
+    }
+
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        String task = i.getStringExtra("run");
+        if (task != null && DoomHelperService.inst != null) DoomHelperService.inst.run(task);
     }
 
     @Override protected void onResume() { super.onResume(); refresh(); }
@@ -137,6 +149,15 @@ public class DoomSetupActivity extends Activity {
             startActivity(i);
         } catch (ActivityNotFoundException e) {
             open(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER);
+        }
+    }
+
+    void autoSetup() {
+        if (DoomHelperService.inst == null) {
+            android.widget.Toast.makeText(this, "Switch on \"Doomsday setup helper\", then come back and tap again", android.widget.Toast.LENGTH_LONG).show();
+            open(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+        } else {
+            DoomHelperService.inst.run("dark icons");
         }
     }
 

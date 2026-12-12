@@ -1,45 +1,80 @@
 # Doomsday Theme
 
-An Android live wallpaper with a dark-green "Doctor Doom" look. Install the APK, tap one button, done.
+A dark-green "Doctor Doom" look for Android (made on a Pixel): a live wallpaper with a revolving Avengers-style ring, a green system palette, green icons and a home screen that spells **D O O M** across four pages.
 
 ![wallpaper](docs/wallpaper.png)
 
-## What you get
-- Live wallpaper at full phone resolution: a revolving Avengers-style ring with glowing green segments, drifting fog, wind-blown embers, a breathing glow, an occasional lightning flash and a cloak that lifts in the wind.
-- A setup screen with a one-tap "Apply live wallpaper" button and a status line.
-- A Doom-green palette hint: on Android 12 and newer, Wallpaper & style can recolor the system (and themed icons) from the wallpaper.
-- Fits any screen size: phones, tablets, foldables and landscape.
-- Rendered with OpenGL ES 2.0 at about 24 fps, so it stays light on battery and does not lag.
+There are two parts. The APK works alone. The PC script adds the DOOM home-screen layout.
 
-## Install
-1. Download `DoomsdayTheme.apk` from the Releases page.
-2. Open it. Allow "install from this source" if Android asks. Play Protect may warn because the app is not from the Play Store.
-3. Open **Doomsday Theme**. It jumps straight to the wallpaper preview: tap **Set wallpaper** and choose Home and lock screen. That is all.
-4. Android 12+ turns the system green by itself from the wallpaper. Optional: turn on dark theme and Themed icons (Wallpaper & style).
+| | APK only | APK + PC script |
+|---|---|---|
+| Live wallpaper (ring, fog, embers, lightning, flying cloak) | yes | yes |
+| Doom-green system colors (Android 12+) | yes | yes |
+| Dark theme + green Minimal icons | yes, with the setup helper | automatic |
+| Home screen spelling D-O-O-M, 4 pages | no | yes |
 
-Requires Android 8.1 (API 27) or newer and OpenGL ES 2.0. Developed and tested on a Pixel.
+## Part 1: install the APK (any Android 8.1+ phone)
+1. Download `DoomsdayTheme.apk` from the Releases page and open it. Allow "install unknown apps" if asked. Play Protect may warn because the app is not on the Play Store: choose **Install anyway**.
+2. Open **Doomsday Theme**. It jumps to the wallpaper preview: tap **Set wallpaper**, then **Home and lock screen**.
+3. Android 12+ recolors menus and Quick Settings green from the wallpaper by itself.
+4. Optional, for dark theme and green icons: tap **Set up automatically** in the app. The first time, Android sends you to Accessibility: switch on **Doomsday setup helper**, return to the app and tap the button again. On Android 13+, if the switch is greyed out, go to Settings > Apps > Doomsday Theme > top-right menu > **Allow restricted settings**, then retry.
+   The helper is an accessibility service that only taps the Settings screens during that run (dark theme on, Wallpaper & style > Icons > Minimal). It never reads or sends your data, and the app has no internet permission. You can switch it off afterwards.
+   Prefer to do it by hand? Settings > Display > Dark theme, then long-press the home screen > Wallpaper & style > Icons > Minimal.
 
-## What apps cannot do
-Android does not let an app rearrange your home screen, change the icon pack or replace system sounds. Those remain manual.
+## Part 2: the DOOM home screen (needs a computer)
+Android does not let an app arrange your home screen, so this part uses a computer and a USB cable. It resets your home screen (icon positions, folders, widgets). Your apps and their data are not touched, and `--undo` restores the old behaviour.
+
+### On the phone
+1. Settings > About phone > tap **Build number** 7 times. Enter your PIN if asked. "You are now a developer" appears.
+2. Settings > System > Developer options > turn on **USB debugging**.
+3. Plug the phone into the computer. Set the USB mode to **File transfer** if asked.
+4. A prompt "Allow USB debugging?" appears on the phone. Tick *Always allow from this computer* and tap **Allow**.
+
+### On the computer
+1. Install [Python 3.8+](https://www.python.org/downloads/) (on Windows, tick *Add python.exe to PATH*).
+2. Download `doomsday_setup.py`, `doomsday_setup.bat` and `DoomsdayTheme.apk` into one folder.
+3. Windows: double-click `doomsday_setup.bat`. macOS/Linux: run `python3 doomsday_setup.py` in that folder.
+4. If Google's `adb` tool is not installed, the script offers to download it from Google into the folder.
+5. Keep the phone unlocked. If it locks, unlock it yourself: the script never enters your PIN.
+6. When it asks, type `YES` to reset the home screen.
+
+The script installs the app, turns on dark theme and the green palette, sets the wallpaper, rebuilds the home screen, then asks the app's helper to re-apply green Minimal icons. This takes about a minute.
+
+Options: `--grid 4x6` (home grid, default is the Pixel default), `--no-layout` (skip the home screen), `--serial ID` (when several devices are connected), `--yes` (skip the question), `--undo`.
+
+### The layout
+- Grid: 4 columns x 6 rows (the Pixel default). The top row stays free for the date/weather widget, so letters use the rows below it.
+- Four pages: **D**, **O**, **O**, **M**. Each letter is built from your own apps, user-installed apps first, then system apps, alphabetically. About 44 apps are used.
+- Dock: Phone, Messages, Chrome (your default browser) and Camera.
+- On a larger grid it uses a bigger letter font; on the default grid it uses a 4x5 font.
+
+### Troubleshooting
+- **No phone found**: check the cable (some are charge-only), USB debugging is on, and you tapped Allow on the phone. Try `adb kill-server`, replug.
+- **"unauthorized"**: unplug, Developer options > Revoke USB debugging authorizations, replug, Allow again.
+- **Several devices**: use `--serial`.
+- **Icons are not green afterwards**: long-press the home screen > Wallpaper & style > Icons > Minimal.
+- **Not the Pixel Launcher** (Samsung, OnePlus and so on): the wallpaper and colors still apply; the script skips the home screen.
+- **Install blocked / Play Protect**: choose Install anyway.
+- **Colors not green**: Wallpaper & style > Colors > Wallpaper colors > pick the green swatch.
+
+Tested on a Pixel 10 (Android 17). Other Pixels should work; other phones may differ.
+
+## What it cannot do
+Android does not let an app change system sounds or the launcher on its own. Sounds are not included: no official Marvel audio is used.
 
 ## Build from source
 Needs the Android SDK (build-tools 34, platform android-34), a JDK and Python with Pillow/numpy.
-
 ```bash
 bash build.sh        # creates dist/DoomsdayTheme.apk, signed with a local keystore
 ```
 `tools/make_cloak.py` rebuilds the cloak mask and background plate from `assets/doom.jpg`.
 
-## Layout
-- `src/doom/live/DoomWallpaperService.java`: the live wallpaper and its fragment shader
-- `src/doom/live/DoomSetupActivity.java`: the setup screen
-- `assets/`: wallpaper image, cloak mask, background plate
+## Files
+- `src/doom/live/DoomWallpaperService.java`: live wallpaper and shader
+- `src/doom/live/DoomSetupActivity.java`: setup screen
+- `src/doom/live/DoomHelperService.java`: setup helper (accessibility service)
+- `src/doom/live/DoomLayoutProvider.java`: supplies the D-O-O-M layout to the Pixel Launcher
+- `doomsday_setup.py` / `.bat`: the computer-side script
 
 ## License
-Code: MIT. Artwork: see [NOTICE.md](NOTICE.md).
-
-## Troubleshooting
-- **"Install blocked"**: allow installs from the app you opened the APK with (Settings > Apps > Special access > Install unknown apps).
-- **Play Protect warning**: choose "Install anyway". The app is not on the Play Store.
-- **Wallpaper preview is black**: close the preview, reopen Doomsday Theme and tap Apply live wallpaper again.
-- **System colors did not turn green**: Wallpaper & style > Colors > Wallpaper colors, pick the green swatch.
+Code: MIT. Artwork: see [NOTICE.md](NOTICE.md). Unofficial fan project, not affiliated with Marvel or Disney.

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="helper_desc">Used only while you press "Set up everything" in Doomsday Theme. It taps through Settings and Wallpaper &amp; style for you (dark theme, green icons) and arranges your home screen icons to spell DOOM. It does nothing at any other time. This app has no internet permission, so nothing it sees can leave your phone.</string>
+</resources>
