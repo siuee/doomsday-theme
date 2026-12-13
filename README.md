@@ -13,6 +13,34 @@ There are two parts. The APK works alone. The DOOM icon layout needs a computer 
 | Dark theme + green Minimal icons | yes, with the setup helper | automatic |
 | DOOM icon layout (4 pages spelling D-O-O-M) | no, needs a computer | yes |
 
+## Quick start: the full look (green colors, green icons, DOOM layout)
+Follow these steps in order. No coding needed. It takes about 10 minutes the first time. You need a Pixel phone, a computer and a USB cable.
+
+**A. Get the files** (on the computer)
+1. Open the [Releases page](https://github.com/siuee/doomsday-theme/releases/latest).
+2. Download three files into one new folder (for example `Doomsday` on your Desktop): `DoomsdayTheme.apk`, `doomsday_setup.py`, `doomsday_setup.bat`.
+3. Install [Python](https://www.python.org/downloads/) if you do not have it. On Windows, tick **Add python.exe to PATH** in the installer.
+
+**B. Prepare the phone**
+1. Settings > About phone > tap **Build number** 7 times (enter your PIN if asked).
+2. Settings > System > Developer options > turn on **USB debugging**.
+3. Plug the phone into the computer and unlock it.
+4. When the phone asks **Allow USB debugging?**, tick *Always allow* and tap **Allow**.
+
+**C. Run it**
+1. Windows: double-click `doomsday_setup.bat` in the folder. Mac/Linux: open a terminal in the folder and run `python3 doomsday_setup.py`.
+2. If it offers to download Google's USB tool (adb), type `Y`.
+3. When it asks, type `YES` to reset the home screen, then press Enter.
+4. Keep the phone unlocked and wait about a minute. Do not touch the phone while it taps through Settings.
+5. When it prints **All done**, unplug the phone.
+
+**What you will see:** the live wallpaper with the revolving ring, dark theme with a green system palette, green icons, and four home-screen pages whose icons spell **D, O, O, M**.
+
+**D. Optional: let Android finish the green icons** (only if some icons are still colored)
+Long-press the home screen > Wallpaper & style > Icons > Minimal.
+
+Stuck? See Troubleshooting under Part 2. Want only the wallpaper and no computer? Use Part 1.
+
 ## Part 1: install the APK and set the wallpaper (any Android 8.1+ phone)
 This part installs the app and **sets the Doomsday live wallpaper** on your phone.
 1. Download `DoomsdayTheme.apk` from the Releases page and open it. Allow "install unknown apps" if asked. Play Protect may warn because the app is not on the Play Store: choose **Install anyway**.
