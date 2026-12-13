@@ -42,6 +42,7 @@ public class DoomWallpaperService extends WallpaperService {
         DoomRenderer renderer;
         final Handler handler = new Handler(Looper.getMainLooper());
         boolean visible;
+        int ticks, lastFrames;
 
         // Tells Android 12+ to build the system (Material You) palette from Doom green, and that dark theme suits it.
         @Override
@@ -55,6 +56,11 @@ public class DoomWallpaperService extends WallpaperService {
         }
         @Override public void run() {
             if (view != null) view.requestRender();
+            // Watchdog: if ~2 s of requests produced no frame the GL thread is stuck (seen after rapid visibility flips): restart it.
+            if (renderer != null && (++ticks % 48) == 0) {
+                if (renderer.frames == lastFrames && visible && view != null) { view.onPause(); view.onResume(); }
+                lastFrames = renderer.frames;
+            }
             if (visible) handler.postDelayed(this, 42); // ~24 fps: slow effect, light on GPU and battery
         }
 
@@ -75,13 +81,8 @@ public class DoomWallpaperService extends WallpaperService {
             super.onVisibilityChanged(v);
             visible = v;
             if (view == null) return;
-            if (v) {
-                view.onResume();
-                handler.post(this);
-            } else {
-                handler.removeCallbacks(this);
-                view.onPause();
-            }
+            handler.removeCallbacks(this);
+            if (v) handler.post(this);   // the GL view is never paused: pause/resume races could leave it frozen
         }
 
         @Override
@@ -94,6 +95,7 @@ public class DoomWallpaperService extends WallpaperService {
     }
 
     static class DoomRenderer implements GLSurfaceView.Renderer {
+        volatile int frames;
         static final String VS =
             "attribute vec2 aPos;\n" +
             "uniform vec2 uScale;\nuniform vec2 uOff;\n" +
@@ -259,6 +261,7 @@ public class DoomWallpaperService extends WallpaperService {
 
         @Override
         public void onDrawFrame(GL10 gl) {
+            frames++;
             GLES20.glClearColor(0, 0, 0, 1);
             GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
             GLES20.glUseProgram(prog);
