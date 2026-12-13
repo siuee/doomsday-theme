@@ -13,7 +13,8 @@ There are two parts. The APK works alone. The DOOM icon layout needs a computer 
 | Dark theme + green Minimal icons | yes, with the setup helper | automatic |
 | DOOM icon layout (4 pages spelling D-O-O-M) | no, needs a computer | yes |
 
-## Part 1: install the APK (any Android 8.1+ phone)
+## Part 1: install the APK and set the wallpaper (any Android 8.1+ phone)
+This part installs the app and **sets the Doomsday live wallpaper** on your phone.
 1. Download `DoomsdayTheme.apk` from the Releases page and open it. Allow "install unknown apps" if asked. Play Protect may warn because the app is not on the Play Store: choose **Install anyway**.
 2. Open **Doomsday Theme**. It jumps to the wallpaper preview: tap **Set wallpaper**, then **Home and lock screen**.
 3. Android 12+ recolors menus and Quick Settings green from the wallpaper by itself.
@@ -23,6 +24,8 @@ There are two parts. The APK works alone. The DOOM icon layout needs a computer 
 
 ## Part 2: the DOOM page layout of icons (needs a computer)
 **You need a computer to get the DOOM icon layout** (4 home-screen pages whose icons spell D, O, O, M). Android does not let an app rearrange your home screen, so a script on a Windows, macOS or Linux computer does it over a USB cable. Without the computer you still get the wallpaper, green colors and green icons from Part 1, but your icons stay where they are.
+
+The script also applies **the same color theme** as Part 1: dark theme, the Doom-green palette, the live wallpaper and green Minimal icons, so you do not need to do Part 1 first.
 
 Running it resets your home screen (icon positions, folders, widgets). Your apps and their data are not touched, and `--undo` restores the launcher's default layout.
 
