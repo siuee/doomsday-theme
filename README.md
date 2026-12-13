@@ -4,14 +4,14 @@ A dark-green "Doctor Doom" look for Android (made on a Pixel): a live wallpaper 
 
 ![wallpaper](docs/wallpaper.png)
 
-There are two parts. The APK works alone. The PC script adds the DOOM home-screen layout.
+There are two parts. The APK works alone. The DOOM icon layout needs a computer with the script below.
 
 | | APK only | APK + PC script |
 |---|---|---|
 | Live wallpaper (ring, fog, embers, lightning, flying cloak) | yes | yes |
 | Doom-green system colors (Android 12+) | yes | yes |
 | Dark theme + green Minimal icons | yes, with the setup helper | automatic |
-| Home screen spelling D-O-O-M, 4 pages | no | yes |
+| DOOM icon layout (4 pages spelling D-O-O-M) | no, needs a computer | yes |
 
 ## Part 1: install the APK (any Android 8.1+ phone)
 1. Download `DoomsdayTheme.apk` from the Releases page and open it. Allow "install unknown apps" if asked. Play Protect may warn because the app is not on the Play Store: choose **Install anyway**.
@@ -21,8 +21,10 @@ There are two parts. The APK works alone. The PC script adds the DOOM home-scree
    The helper is an accessibility service that only taps the Settings screens during that run (dark theme on, Wallpaper & style > Icons > Minimal). It never reads or sends your data, and the app has no internet permission. You can switch it off afterwards.
    Prefer to do it by hand? Settings > Display > Dark theme, then long-press the home screen > Wallpaper & style > Icons > Minimal.
 
-## Part 2: the DOOM home screen (needs a computer)
-Android does not let an app arrange your home screen, so this part uses a computer and a USB cable. It resets your home screen (icon positions, folders, widgets). Your apps and their data are not touched, and `--undo` restores the old behaviour.
+## Part 2: the DOOM page layout of icons (needs a computer)
+**You need a computer to get the DOOM icon layout** (4 home-screen pages whose icons spell D, O, O, M). Android does not let an app rearrange your home screen, so a script on a Windows, macOS or Linux computer does it over a USB cable. Without the computer you still get the wallpaper, green colors and green icons from Part 1, but your icons stay where they are.
+
+Running it resets your home screen (icon positions, folders, widgets). Your apps and their data are not touched, and `--undo` restores the launcher's default layout.
 
 ### On the phone
 1. Settings > About phone > tap **Build number** 7 times. Enter your PIN if asked. "You are now a developer" appears.
