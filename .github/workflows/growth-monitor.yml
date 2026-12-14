@@ -1,0 +1,87 @@
+name: Growth monitor
+
+# Weekly (and manual) collection of repository metrics, health audit and a Markdown report.
+# - Read-only: needs `contents: read` only. It NEVER commits or pushes; results are uploaded as workflow artifacts.
+# - Traffic (views/clones/referrers) can only be read by a token with push access. The default workflow token
+#   cannot read it. To enable it, the owner may create a fine-grained personal access token for this repository
+#   and store it as the repository secret GROWTH_GITHUB_TOKEN (see docs/growth/OWNER_ACTION_CHECKLIST.md).
+#   The secret is optional: if it is missing, traffic is reported as "unavailable" (never 0).
+# - GitHub keeps only 14 days of traffic data, so artifacts from weekly runs are how history is preserved.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 14 * * 1" # Mondays 14:23 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growth-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Collect metrics and audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to commit SHAs (resolved 2026-12-14); see ci.yml for how to update them.
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Note traffic token status
+        env:
+          GROWTH_GITHUB_TOKEN: ${{ secrets.GROWTH_GITHUB_TOKEN }}
+        run: |
+          if [ -z "${GROWTH_GITHUB_TOKEN}" ]; then
+            echo "::notice::GROWTH_GITHUB_TOKEN is not set. Traffic metrics will be reported as unavailable."
+          else
+            echo "GROWTH_GITHUB_TOKEN is set; traffic metrics will be attempted."
+          fi
+
+      - name: Collect metrics
+        env:
+          GROWTH_GITHUB_TOKEN: ${{ secrets.GROWTH_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/growth/collect_metrics.py --out tools/growth/output/metrics-latest.json
+
+      - name: Audit repository (custom health score)
+        run: python tools/growth/audit_repository.py --metrics tools/growth/output/metrics-latest.json --json tools/growth/output/audit-latest.json
+
+      - name: Check local links
+        continue-on-error: true # findings are reported, they should not stop the report
+        run: |
+          set -o pipefail
+          python tools/growth/check_links.py | tee tools/growth/output/links-latest.txt
+
+      - name: Validate metadata
+        continue-on-error: true # findings are reported, they should not stop the report
+        run: |
+          set -o pipefail
+          python tools/growth/validate_metadata.py --metrics tools/growth/output/metrics-latest.json | tee tools/growth/output/metadata-latest.txt
+
+      - name: Generate report
+        if: ${{ !cancelled() }}
+        run: |
+          python tools/growth/generate_report.py \
+            --metrics tools/growth/output/metrics-latest.json \
+            --audit tools/growth/output/audit-latest.json \
+            --out tools/growth/output/report-latest.md \
+            --github-summary
+
+      - name: Upload report artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: growth-report-${{ github.run_id }}
+          path: tools/growth/output/
+          retention-days: 90
+          if-no-files-found: warn

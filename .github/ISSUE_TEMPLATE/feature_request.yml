@@ -1,0 +1,57 @@
+name: Feature request
+description: Suggest an improvement or new option
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Doomsday Theme is a small unofficial fan project. Ideas are welcome, but there is no guarantee of implementation or timeline.
+        Please do not request official Marvel/Disney logos, film footage, or audio; they cannot be added (see [NOTICE.md](https://github.com/siuee/doomsday-theme/blob/main/NOTICE.md)).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Live wallpaper (effects, performance, battery options)
+        - Setup helper / PC setup script
+        - Launcher layout
+        - Documentation / website
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version (if relevant)
+      placeholder: "Pixel 10, Android 17"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues for a similar request.
+          required: true
+        - label: I understand this is a volunteer-maintained fan project with no delivery guarantees.
+          required: true

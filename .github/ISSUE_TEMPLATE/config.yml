@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/siuee/doomsday-theme/security/advisories/new
+    about: Report security issues privately. Please do not open a public issue.
+  - name: Troubleshooting guide
+    url: https://github.com/siuee/doomsday-theme/blob/main/docs/TROUBLESHOOTING.md
+    about: Common install, wallpaper, helper, and ADB problems.
+  - name: Support overview
+    url: https://github.com/siuee/doomsday-theme/blob/main/SUPPORT.md
+    about: Where to get help and what to include in a report.

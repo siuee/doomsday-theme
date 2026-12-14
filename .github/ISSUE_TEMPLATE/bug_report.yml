@@ -1,0 +1,97 @@
+name: Bug report
+description: Something in Doomsday Theme (wallpaper, setup helper, or PC setup script) does not work as documented
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check [Troubleshooting](https://github.com/siuee/doomsday-theme/blob/main/docs/TROUBLESHOOTING.md) first.
+        **Security-sensitive?** Do not file it here; follow [SECURITY.md](https://github.com/siuee/doomsday-theme/blob/main/SECURITY.md).
+        **Never include** your IMEI, phone number, Google account email, or PIN.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Live wallpaper (rendering, freezing, performance)
+        - Setup screen in the app
+        - Accessibility setup helper
+        - PC setup script (doomsday_setup.py / .bat)
+        - D-O-O-M home layout
+        - Documentation / website
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Doomsday Theme version
+      description: The release you installed, for example v3.1. Where did you download it from?
+      placeholder: "v3.1 from GitHub Releases"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone model
+      placeholder: "Pixel 10"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "Android 17"
+    validations:
+      required: true
+  - type: input
+    id: launcher
+    attributes:
+      label: Launcher
+      description: Pixel Launcher, Samsung One UI Home, Nova, etc.
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Script output or logs (optional)
+      description: For PC setup problems, paste the last lines the script printed and your OS / Python version. Remove personal data first.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or other context (optional)
+      description: Crop out notifications and personal information.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: I downloaded the app from the official GitHub Releases page.
+          required: true
+        - label: I searched existing issues and the troubleshooting guide.
+          required: true
+        - label: I removed personal information (IMEI, phone number, account emails) from this report.
+          required: true

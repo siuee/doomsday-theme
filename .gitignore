@@ -3,3 +3,11 @@ build/
 *.jks
 dist/*.apk
 dist/*.idsig
+
+# growth tooling output (reports/metrics are artifacts, not source)
+tools/growth/output/
+__pycache__/
+**/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

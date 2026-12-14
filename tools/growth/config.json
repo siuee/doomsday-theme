@@ -1,0 +1,107 @@
+{
+  "_comment": "Configuration for the Doomsday Theme growth tooling. Standard library only. No secrets belong in this file.",
+  "repo": {
+    "owner": "siuee",
+    "name": "doomsday-theme",
+    "default_branch": "main",
+    "site_url": "https://siuee.github.io/doomsday-theme/"
+  },
+  "output_dir": "tools/growth/output",
+  "api": {
+    "base_url": "https://api.github.com",
+    "timeout_seconds": 20,
+    "user_agent": "doomsday-theme-growth-tools",
+    "token_env_vars": ["GROWTH_GITHUB_TOKEN", "GITHUB_TOKEN"]
+  },
+  "score": {
+    "_comment": "Custom heuristic health score. It is NOT an official GitHub, Google, or Play ranking. Weights must sum to 100.",
+    "weights": {
+      "discoverability": 20,
+      "first_time_ux": 20,
+      "documentation": 15,
+      "security_trust": 20,
+      "distribution": 10,
+      "website": 10,
+      "community": 5
+    }
+  },
+  "audit": {
+    "min_topics": 8,
+    "social_preview_path": "media/social/github-social-preview.png",
+    "social_preview_size": [1280, 640],
+    "og_image_path": "website/assets/img/og-1200x630.png",
+    "og_image_size": [1200, 630],
+    "readme": "README.md",
+    "required_docs": [
+      "docs/INSTALLATION_SAFETY.md",
+      "docs/COMPATIBILITY.md",
+      "docs/TROUBLESHOOTING.md",
+      "docs/PRIVACY.md",
+      "docs/PERMISSIONS.md",
+      "docs/guides/pixel-setup.md",
+      "CHANGELOG.md"
+    ],
+    "community_files": [
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "SUPPORT.md",
+      "SECURITY.md",
+      "LICENSE",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      ".github/ISSUE_TEMPLATE/bug_report.yml",
+      ".github/ISSUE_TEMPLATE/feature_request.yml",
+      ".github/ISSUE_TEMPLATE/device_compatibility.yml",
+      ".github/ISSUE_TEMPLATE/config.yml"
+    ],
+    "website_files": [
+      "website/index.html",
+      "website/404.html",
+      "website/sitemap.xml",
+      "website/robots.txt",
+      "website/llms.txt",
+      "website/site.webmanifest",
+      "website/favicon.ico",
+      "website/.nojekyll"
+    ],
+    "workflows": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/pages.yml",
+      ".github/workflows/growth-monitor.yml"
+    ],
+    "expected_release_assets": {
+      "apk": "DoomsdayTheme.apk",
+      "scripts": ["doomsday_setup.py", "doomsday_setup.bat"],
+      "checksums": ["SHA256SUMS", "SHA256SUMS.txt", "DoomsdayTheme.apk.sha256"]
+    }
+  },
+  "links": {
+    "markdown_roots": [
+      "README.md",
+      "CONTRIBUTING.md",
+      "SECURITY.md",
+      "SUPPORT.md",
+      "CODE_OF_CONDUCT.md",
+      "CHANGELOG.md",
+      "NOTICE.md",
+      "docs",
+      "tools/growth/README.md",
+      "website/README.md"
+    ],
+    "external_timeout_seconds": 15,
+    "external_ignore_prefixes": [
+      "https://img.shields.io/",
+      "https://siuee.github.io/doomsday-theme/"
+    ]
+  },
+  "metadata": {
+    "version_sources": {
+      "build_sh": "build.sh",
+      "website_build": "website/build.py",
+      "readme": "README.md",
+      "security": "SECURITY.md"
+    },
+    "title_max_length": 70,
+    "description_min_length": 50,
+    "description_max_length": 170
+  }
+}

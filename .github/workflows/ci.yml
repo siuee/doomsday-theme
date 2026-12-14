@@ -1,0 +1,76 @@
+name: CI
+
+# Validation only: compiles the Python tooling, rebuilds and validates the website, and checks documentation
+# links/images. It uses no secrets and cannot publish anything.
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate tooling, website and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to commit SHAs (resolved 2026-12-14). To update: look up the SHA of the new tag with
+      #   gh api repos/actions/checkout/git/ref/tags/<tag>
+      # (dereference annotated tags) and update the SHA and the version comment together.
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python sources
+        run: |
+          python -m py_compile doomsday_setup.py tools/*.py tools/growth/*.py website/build.py
+          echo "py_compile OK"
+
+      - name: Smoke-test the setup script (dry run, no device needed)
+        run: python doomsday_setup.py --dry-run
+
+      - name: Build and validate the website
+        run: python website/build.py
+
+      - name: Verify committed website output is up to date
+        run: |
+          if [ -n "$(git status --porcelain -- website)" ]; then
+            echo "::error::website/ changed after running website/build.py. Run 'python website/build.py' locally and commit the result."
+            git status --porcelain -- website
+            git --no-pager diff --stat -- website
+            exit 1
+          fi
+          echo "website output is up to date"
+
+      - name: Check README images exist
+        run: python tools/growth/check_links.py --images-only
+
+      - name: Check local links in Markdown files
+        run: python tools/growth/check_links.py
+
+      - name: Validate release facts and website metadata
+        run: python tools/growth/validate_metadata.py
+
+      - name: APK build (skipped unless a suitable Android SDK is present)
+        run: |
+          # build.sh targets a local Windows Android SDK (build-tools 34, platform android-34 under
+          # $LOCALAPPDATA/Android/Sdk). It does not run on this Linux runner, so the APK build is skipped.
+          if [ -n "${LOCALAPPDATA:-}" ] && [ -d "$LOCALAPPDATA/Android/Sdk/build-tools/34.0.0" ]; then
+            echo "Android SDK found; building is intentionally not automated in CI yet."
+          else
+            echo "::notice::APK build skipped: no Android SDK layout expected by build.sh was found. Releases are built and signed by the owner."
+          fi

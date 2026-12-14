@@ -1,0 +1,74 @@
+name: Deploy website to GitHub Pages
+
+# The repository owner must first enable Pages:
+#   Settings > Pages > Build and deployment > Source: "GitHub Actions"
+# Until that is done this workflow's deploy job will fail with a Pages-not-enabled error. This file does not
+# enable Pages itself.
+# Published URL (after the owner enables Pages): https://siuee.github.io/doomsday-theme/
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate and package website
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to commit SHAs (resolved 2026-12-14); see ci.yml for how to update them.
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Validate website sources and generated pages
+        run: python website/build.py --check
+
+      - name: Stage publishable files (excludes builder sources)
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '_src' --exclude 'build.py' --exclude 'README.md' --exclude '__pycache__' \
+            website/ _site/
+          test -f _site/index.html
+          test -f _site/.nojekyll
+          find _site -type f | sort | head -n 200
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

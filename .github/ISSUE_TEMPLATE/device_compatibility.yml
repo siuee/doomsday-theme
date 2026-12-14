@@ -1,0 +1,117 @@
+name: Device compatibility report
+description: Tell us whether Doomsday Theme worked (or not) on your phone
+title: "[Compat] "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Compatibility reports help build the [compatibility matrix](https://github.com/siuee/doomsday-theme/blob/main/docs/COMPATIBILITY.md).
+        **Working reports are just as useful as failures.** The only physically tested device so far is a Pixel 10 on Android 17.
+        Do **not** include IMEI, phone number, or account emails.
+  - type: input
+    id: device
+    attributes:
+      label: Phone make and model
+      placeholder: "Google Pixel 8"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version (and security patch / One UI / OxygenOS version if relevant)
+      placeholder: "Android 16"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Doomsday Theme version
+      placeholder: "v3.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: launcher
+    attributes:
+      label: Launcher
+      options:
+        - Pixel Launcher
+        - Samsung One UI Home
+        - OnePlus / OxygenOS launcher
+        - Nova Launcher
+        - Lawnchair
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: wallpaper
+    attributes:
+      label: Live wallpaper
+      options:
+        - Works
+        - Works with problems
+        - Does not work
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: colors
+    attributes:
+      label: Green system colors (Android 12+)
+      options:
+        - Works
+        - Works with problems
+        - Does not work
+        - Not applicable (Android 11 or older)
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: helper
+    attributes:
+      label: Setup helper (dark theme and green Minimal icons)
+      options:
+        - Works
+        - Works with problems
+        - Does not work
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: D-O-O-M home layout via PC script
+      options:
+        - Works
+        - Works with problems
+        - Does not work
+        - Script skipped layout (non-Pixel launcher)
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: performance
+    attributes:
+      label: Wallpaper smoothness
+      options:
+        - Smooth
+        - Occasional stutter
+        - Frequent stutter
+        - Froze
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that went wrong or surprised you, battery observations (only if you measured), restricted-settings prompts, etc.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I am okay with this information being summarized in the public compatibility matrix.
+          required: true
