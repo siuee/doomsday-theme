@@ -412,21 +412,47 @@ def output_path(page) -> Path:
     return ROOT / page["slug"] / "index.html" if page["slug"] else ROOT / "index.html"
 
 
+# Preferred public sitemap order (loc-only; lastmod/priority omitted for simpler GSC fetch).
+SITEMAP_ORDER = [
+    "",
+    "download",
+    "features",
+    "installation",
+    "pixel-setup",
+    "compatibility",
+    "screenshots",
+    "troubleshooting",
+    "changelog",
+    "guides",
+    "guides/install-apk-safely",
+    "guides/material-you-colors",
+    "guides/verify-checksums",
+    "guides/disable-accessibility-helper",
+    "security",
+    "privacy",
+    "about",
+]
+
+
 def build_sitemap(pages):
+    by_slug = {p["slug"]: p for p in pages if p.get("indexable", "true") != "false"}
+    ordered = []
+    for slug in SITEMAP_ORDER:
+        if slug in by_slug:
+            ordered.append(by_slug.pop(slug))
+    ordered.extend(sorted(by_slug.values(), key=lambda p: p["slug"]))
     rows = []
-    for p in pages:
-        if p.get("indexable", "true") == "false":
-            continue
+    for p in ordered:
         rows.append(
             "  <url>\n"
             f"    <loc>{page_url(p['slug'])}</loc>\n"
-            f"    <lastmod>{p.get('lastmod', DEFAULT_LASTMOD)}</lastmod>\n"
-            f"    <priority>{p.get('priority', '0.6')}</priority>\n"
             "  </url>"
         )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n"
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n'
+        + "\n\n".join(rows)
+        + "\n\n</urlset>\n"
     )
 
 
