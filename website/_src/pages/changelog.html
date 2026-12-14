@@ -1,0 +1,51 @@
+---
+slug: changelog
+crumb: Changelog
+title: Doomsday Theme Changelog — v3.1 Wallpaper Freeze Fix and v3.0 Setup
+description: Release history for Doomsday Theme: v3.1 fixes wallpaper freezing with a render watchdog; v3.0 adds the setup helper, D-O-O-M layout script and green icons.
+priority: 0.6
+nav:
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Changelog</h1>
+    <p class="lead">What changed in each release. Official release notes and files live on <a href="{{releases}}" rel="noopener">GitHub Releases</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <article aria-labelledby="v31">
+      <h2 id="v31">v3.1 <span class="tag">Latest</span></h2>
+      <p class="meta-line">Repository change dated 2026-12-12 &middot; APK {{size_mib}} ({{size_bytes}} bytes)</p>
+      <ul>
+        <li>Fixed the wallpaper freezing: the GL view is never paused anymore.</li>
+        <li>Added a frozen-render watchdog that recovers if rendering stalls.</li>
+      </ul>
+      <p class="small muted">SHA-256: <code>{{sha256}}</code></p>
+    </article>
+
+    <article aria-labelledby="v30">
+      <h2 id="v30">v3.0</h2>
+      <p class="meta-line">Repository change dated 2026-12-12</p>
+      <ul>
+        <li>Added the optional setup helper (accessibility service) for dark theme and green Minimal icons.</li>
+        <li>Added the D-O-O-M home-screen layout for the Pixel Launcher, applied by the <code>doomsday_setup.py</code> / <code>.bat</code> script over USB.</li>
+        <li>Wallpaper now responds to different screen sizes.</li>
+      </ul>
+    </article>
+
+    <article aria-labelledby="initial">
+      <h2 id="initial">Earlier</h2>
+      <ul>
+        <li>First public version of the Doomsday Theme live wallpaper app.</li>
+        <li>Install troubleshooting section added to the README.</li>
+      </ul>
+    </article>
+
+    <p class="small muted">Dates come from the public Git history and may differ from the publish date of a release. The Git history is the authoritative source: <a href="{{repo}}/commits/main" rel="noopener">commit log</a>.</p>
+  </div>
+</section>
+
+{{> cta-band}}

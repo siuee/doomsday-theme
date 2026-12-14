@@ -1,0 +1,62 @@
+---
+slug: privacy
+crumb: Privacy
+title: Doomsday Theme Privacy — No Internet Permission or Accounts
+description: Privacy summary for the Doomsday Theme app and website: no INTERNET permission, no accounts or ads, what the optional helper and PC script can access.
+priority: 0.5
+nav:
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Privacy</h1>
+    <p class="lead">Doomsday Theme is designed to work entirely on your device. This page describes the current open-source code and this website.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <p class="meta-line">Last updated 2026-12-14 &middot; Applies to {{version}}. Always re-check the release you install.</p>
+
+    <h2 id="summary">Summary</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Does the APK request INTERNET permission?</th><td>No. The manifest declares no permissions.</td></tr>
+          <tr><th scope="row">Does the app upload your data?</th><td>No network client code was found in the current Java sources.</td></tr>
+          <tr><th scope="row">Account required?</th><td>No.</td></tr>
+          <tr><th scope="row">Ads?</th><td>No.</td></tr>
+          <tr><th scope="row">Does this website track you?</th><td>No analytics, no cookies, no login, no third-party scripts or fonts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="app">What the app can access locally</h2>
+    <h3>Live wallpaper</h3>
+    <p>Renders OpenGL content on your home and lock screens and supplies wallpaper colors so Android 12+ can derive a green palette. It does not read your photos, messages or contacts.</p>
+    <h3>Setup screen</h3>
+    <p>Checks whether Doomsday Theme is the active wallpaper and can open the system wallpaper picker or Accessibility settings.</p>
+    <h3>Accessibility helper (optional)</h3>
+    <p>Can read on-screen text and perform taps while a setup run you started is in progress, to switch on dark theme and choose Minimal icons. The current implementation does not store screen contents or send them anywhere. You can switch it off in Settings &rarr; Accessibility.</p>
+    <h3>Layout provider (Pixel full setup)</h3>
+    <p>Builds a home-screen layout from the apps already installed (package and activity names, labels) and serves it to the Pixel Launcher when configured by the PC script. It contains no files, accounts or message contents.</p>
+
+    <h2 id="script">The PC setup script</h2>
+    <ul>
+      <li>Runs on your computer over USB debugging; it never asks for or types your device PIN.</li>
+      <li>Can install the APK, change theme settings and reset the Pixel Launcher layout.</li>
+      <li>May write a local <code>doomsday_backup.json</code> next to the script with previous settings values.</li>
+      <li>May download Google&rsquo;s Android platform-tools into its folder if <code>adb</code> is missing.</li>
+    </ul>
+
+    <h2 id="website">This website</h2>
+    <p>The site is static HTML, CSS and a small amount of JavaScript hosted on GitHub Pages. Fonts and images are served from the same site. It sets no cookies and loads nothing from other domains. GitHub, as the host, may keep standard server logs under its own privacy policy. If analytics are ever added, this page will say so before any collection begins.</p>
+
+    <h2 id="third">Third parties</h2>
+    <p>Marvel and Disney are not partners and receive nothing from this app. Sideloading involves Google Play Protect on many devices; that is an operating-system feature outside this project.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Questions about privacy: open an issue on <a href="{{issues}}" rel="noopener">GitHub</a> or contact <a href="https://github.com/siuee" rel="noopener">@siuee</a>. For security-sensitive reports, see <a href="{{base}}security/">Security</a>.</p>
+  </div>
+</section>

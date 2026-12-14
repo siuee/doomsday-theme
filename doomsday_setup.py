@@ -215,10 +215,48 @@ def green_icons():
     sh("am start -f 0x10008000 -n %s/.DoomSetupActivity --es run icons" % PKG)
     time.sleep(45)
     sh("input keyevent KEYCODE_HOME")
-    if old not in ("", "null") and helper not in old:
-        adb("shell", "settings", "put", "secure", "enabled_accessibility_services", old)
+    # Always restore the previous accessibility-services list so we do not leave the
+    # helper enabled when it was off before this run.
+    if old in ("", "null"):
+        sh("settings delete secure enabled_accessibility_services")
+        say("Restored accessibility services (Doomsday helper turned back off).")
     else:
-        say("(The helper stays enabled only if it already was; you can switch it off in Settings > Accessibility.)")
+        adb("shell", "settings", "put", "secure", "enabled_accessibility_services", old)
+        say("Restored your previous accessibility-services list.")
+    say("You can confirm in Settings > Accessibility if you prefer.")
+
+
+def do_dry_run(a):
+    """Report planned operations without modifying the device."""
+    say("DRY RUN — nothing will be installed or changed.")
+    apk = None
+    for c in (a.apk, os.path.join(HERE, "DoomsdayTheme.apk"), os.path.join(HERE, "dist", "DoomsdayTheme.apk")):
+        if c and os.path.isfile(c):
+            apk = c
+            break
+    say("APK: " + (apk if apk else "NOT FOUND next to this script (download from Releases)"))
+    say("Would locate Google platform-tools/adb if missing" + (" (downloads disabled via --no-download)" if a.no_download else ""))
+    say("Would require a single authorized USB device" + ((" (--serial %s)" % a.serial) if a.serial else ""))
+    if a.undo:
+        say("Mode: --undo")
+        say("  - restore previous launcher3.layout.provider / theme settings from doomsday_backup.json when present")
+        say("  - clear Pixel Launcher data (resets to DEFAULT layout, not your pre-Doomsday custom layout)")
+        say("  - optionally uninstall doom.live if you confirm")
+        return
+    say("Mode: setup")
+    say("  1. verify Android 8.1+ (API 27+)")
+    say("  2. install/replace Doomsday Theme APK (package doom.live)")
+    say("  3. enable dark theme + Doom-green palette via settings")
+    say("  4. open live-wallpaper confirmation UI and tap Set wallpaper")
+    if a.no_layout:
+        say("  5. SKIP home-screen rebuild (--no-layout)")
+    else:
+        say("  5. if Pixel Launcher is default: require typing YES, set layout provider,")
+        say("     clear launcher data, rebuild D-O-O-M pages (grid %s)" % (a.grid or "4x6"))
+        say("     then temporarily ensure accessibility helper can re-apply Minimal icons")
+        say("     NOTE: this resets folders/widgets/icon positions; apps and app data stay")
+    say("  6. return to home screen and print optional manual touch-ups")
+    say("No changes were made.")
 
 
 def do_setup(a):
@@ -325,8 +363,13 @@ def main():
     p.add_argument("--no-download", action="store_true", help="never download adb")
     p.add_argument("--yes", action="store_true", help="do not ask before resetting the home screen")
     p.add_argument("--undo", action="store_true", help="restore the original layout and colors")
+    p.add_argument("--dry-run", action="store_true",
+                   help="print the planned operations without installing or changing the phone")
     a = p.parse_args()
     say("=== Doomsday Theme setup ===")
+    if a.dry_run:
+        do_dry_run(a)
+        return
     ADB = find_adb(not a.no_download)
     pick_device(a.serial)
     if a.undo:

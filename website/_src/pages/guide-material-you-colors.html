@@ -1,0 +1,43 @@
+---
+slug: guides/material-you-colors
+parent: guides
+crumb: Material You colors
+title: Get Green Material You Colors from a Live Wallpaper — Doomsday Theme
+description: How Android 12+ derives green system colors from the Doomsday Theme live wallpaper, how to choose the green swatch, and why older Android versions do not.
+og_type: article
+priority: 0.6
+nav: guides
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Get green Material You colors</h1>
+    <p class="lead">On Android 12 and newer, the system can pick its accent colors from your wallpaper. Doomsday Theme supplies a Doom-green source so menus and Quick Settings match.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <h2 id="how">How it works</h2>
+    <p>Android reads <em>wallpaper colors</em> from the active wallpaper. A live wallpaper can provide them directly. Doomsday Theme provides Doom-green values that suit a dark theme, so Android 12+ builds a green palette from them. It happens automatically after you set the wallpaper.</p>
+
+    <h2 id="steps">Steps</h2>
+    <ol class="steps">
+      <li><h3>Set Doomsday Theme as the wallpaper</h3><p>Open the app, tap <strong>Set wallpaper</strong>, then <strong>Home and lock screen</strong>.</p></li>
+      <li><h3>Open Wallpaper &amp; style</h3><p>Long-press an empty spot on the home screen and tap <strong>Wallpaper &amp; style</strong>.</p></li>
+      <li><h3>Choose the green swatch</h3><p>Go to <strong>Colors</strong> &rarr; <strong>Wallpaper colors</strong> and pick the green option. Android may offer several variants; pick the one that looks green.</p></li>
+      <li><h3>Turn on dark theme (optional)</h3><p>Settings &rarr; Display &rarr; <strong>Dark theme</strong> gives the best match with the dark wallpaper.</p></li>
+    </ol>
+
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li><strong>Android 8.1&ndash;11:</strong> the wallpaper works, but there is no system-wide wallpaper-based color palette.</li>
+      <li><strong>Other phone skins:</strong> color behavior depends on the manufacturer. Verified only on Pixel 10 / Android 17.</li>
+      <li>Some apps do not follow system colors at all.</li>
+    </ul>
+
+    <p>Still not green? See <a href="{{base}}troubleshooting/#appearance">Troubleshooting: colors and icons</a>.</p>
+  </div>
+</section>
+
+{{> cta-band}}

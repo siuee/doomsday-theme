@@ -1,0 +1,52 @@
+---
+slug: guides/install-apk-safely
+parent: guides
+crumb: Install an APK safely
+title: How to Install an Android APK Safely — Doomsday Theme Guide
+description: Install a sideloaded APK without bypassing protections: use official sources, verify the checksum, handle Play Protect and unknown-app permission, then clean up.
+og_type: article
+priority: 0.6
+nav: guides
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>How to install an APK safely</h1>
+    <p class="lead">Sideloading is normal on Android, but treat each warning as information, not an obstacle to bypass forever. Here is the careful way to install Doomsday Theme.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <h2 id="source">1. Use only the official source</h2>
+    <p>The official downloads are on the project&rsquo;s <a href="{{releases_latest}}" rel="noopener">GitHub Releases</a> page and the buttons on the <a href="{{base}}download/">download page</a>. Do not use APK mirrors, chat-bot downloads or &ldquo;modded&rdquo; repacks.</p>
+
+    <h2 id="verify">2. Verify the file</h2>
+    <p>Compare the SHA-256 of your download with the published value (v3.1: <code>{{sha256}}</code>). A mismatch means the file is not the one published. Follow <a href="{{base}}guides/verify-checksums/">the checksum guide</a>.</p>
+
+    <h2 id="permission">3. Allow the install, narrowly</h2>
+    <p>Android asks you to allow <strong>install unknown apps</strong> for the app that opened the file (your browser or a file manager). Grant it only to that app, only for this install.</p>
+
+    <h2 id="protect">4. Read the Play Protect prompt</h2>
+    <p>Play Protect may warn that the app comes from an unknown developer or is not from Google Play. That means &ldquo;not from the Play Store&rdquo;, not an automatic malware verdict. Confirm the source and checksum, read the warning, then choose <strong>Install anyway</strong> only if you still trust it.</p>
+    <aside class="callout callout-warn">
+      <p><strong>Do not turn Play Protect off</strong> just to install this app. Leave it on afterwards.</p>
+    </aside>
+
+    <h2 id="after">5. Clean up</h2>
+    <ul class="ticks">
+      <li>Revoke &ldquo;install unknown apps&rdquo; from your browser or file manager if you do not need it.</li>
+      <li>Delete the APK file if you no longer need it.</li>
+      <li>If you used the accessibility helper, <a href="{{base}}guides/disable-accessibility-helper/">switch it off</a>.</li>
+      <li>If you used the PC script, revoke USB debugging authorizations in Developer options and turn USB debugging off.</li>
+    </ul>
+
+    <h2 id="know">What to know about this app</h2>
+    <p>The APK declares no INTERNET permission and no root is needed, but that is not a complete guarantee. Read <a href="{{base}}security/">Security</a> for what the optional helper and layout provider can do.</p>
+    <p class="small muted">iPhone cannot install APK files.</p>
+    <p class="btn-row">
+      <a class="btn btn-primary" href="{{apk_url}}" rel="noopener">Download APK {{version}}</a>
+      <a class="btn btn-ghost" href="{{base}}installation/">Installation steps</a>
+    </p>
+  </div>
+</section>

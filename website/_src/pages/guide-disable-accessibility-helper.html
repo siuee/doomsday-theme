@@ -1,0 +1,44 @@
+---
+slug: guides/disable-accessibility-helper
+parent: guides
+crumb: Disable the helper
+title: Enable and Disable the Doomsday Setup Helper (Accessibility Service)
+description: Use the optional Doomsday setup helper once for dark theme and Minimal icons, handle Android 13 restricted settings, then switch the accessibility service off.
+og_type: article
+priority: 0.6
+nav: guides
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Enable, then disable the setup helper</h1>
+    <p class="lead">The Doomsday setup helper is optional. It is an accessibility service that taps through Settings once so you do not have to. Turn it on for setup, then turn it off.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <aside class="callout">
+      <p><strong>You can skip it entirely.</strong> Set Settings &rarr; Display &rarr; Dark theme, and long-press the home screen &rarr; Wallpaper &amp; style &rarr; Icons &rarr; Minimal by hand. The wallpaper and green colors do not need the helper.</p>
+    </aside>
+
+    <h2 id="what">What it can do</h2>
+    <p>Accessibility services can read on-screen content and perform taps, so this is a sensitive permission. In the current source, the helper acts only while a setup run you started is active. It switches on dark theme and chooses Icons &rarr; Minimal, and it does not store or send what it sees. The app has no INTERNET permission. Read <a href="{{base}}security/">Security</a> for the full picture.</p>
+
+    <h2 id="enable">Enable it for setup</h2>
+    <ol class="steps">
+      <li><h3>Tap Set up automatically</h3><p>In the Doomsday Theme app. Android opens the Accessibility settings.</p></li>
+      <li><h3>Switch on Doomsday setup helper</h3><p>Open the entry, turn it on and confirm Android&rsquo;s prompt. Go back to the app and tap the button again.</p></li>
+      <li><h3>If the switch is greyed out (Android 13+)</h3><p>Go to Settings &rarr; Apps &rarr; Doomsday Theme, tap the menu at the top right, choose <strong>Allow restricted settings</strong>, and retry.</p></li>
+    </ol>
+
+    <h2 id="disable">Disable it afterwards</h2>
+    <ol class="steps">
+      <li><h3>Open Accessibility settings</h3><p>Settings &rarr; Accessibility.</p></li>
+      <li><h3>Turn off Doomsday setup helper</h3><p>Open <strong>Doomsday setup helper</strong> and switch it off. The wallpaper, colors and icons you set stay in place.</p></li>
+      <li><h3>Or uninstall the app</h3><p>Uninstalling Doomsday Theme also removes the service. Nothing else needs undoing.</p></li>
+    </ol>
+
+    <p>The PC script may ask the helper to re-apply green icons at the end of a run. After that run, switch it off the same way. See <a href="{{base}}pixel-setup/">Full Pixel setup</a>.</p>
+  </div>
+</section>

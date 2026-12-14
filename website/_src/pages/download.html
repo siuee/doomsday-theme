@@ -1,0 +1,105 @@
+---
+slug: download
+crumb: Download
+title: Download Doomsday Theme APK v3.1 for Android — Official Release
+description: Download the official Doomsday Theme v3.1 APK (1.65 MiB) from GitHub Releases, with SHA-256 checksum, install options and security details.
+schema: download
+priority: 0.9
+nav: download
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Download Doomsday Theme</h1>
+    <p class="lead">Official {{version}} release for Android 8.1+. Pick the wallpaper-only APK, or add the computer script for the full Pixel D-O-O-M layout. Every link below points to the project&rsquo;s own GitHub release.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="release-title">
+  <div class="container">
+    <h2 id="release-title" class="visually-hidden">Release details</h2>
+    <dl class="facts">
+      <div class="fact"><dt>Version</dt><dd>{{version}}</dd></div>
+      <div class="fact"><dt>APK size</dt><dd>{{size_mib}}<small>{{size_bytes}} bytes</small></dd></div>
+      <div class="fact"><dt>Requires</dt><dd>Android 8.1+<small>minSdk 27</small></dd></div>
+      <div class="fact"><dt>Package</dt><dd>DoomsdayTheme.apk<small>Signed release build</small></dd></div>
+    </dl>
+    {{> sha-box}}
+    <p class="small muted">This checksum matches the {{version}} APK. If a newer release is published, use the checksum in that release&rsquo;s notes instead. <a href="{{base}}guides/verify-checksums/">How to verify</a>.</p>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="options-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Choose an option</span>
+      <h2 id="options-title">Option A or Option B</h2>
+    </div>
+    <div class="grid grid-2">
+      <article class="card card-accent" aria-labelledby="opt-a">
+        <span class="tag">Option A</span>
+        <h3 id="opt-a">Wallpaper only</h3>
+        <p>One file, no computer. Install the APK, then set Doomsday Theme as your live wallpaper. Android 12+ gives you green system colors automatically.</p>
+        <ul class="ticks">
+          <li>Any Android 8.1+ phone with live wallpaper support</li>
+          <li>Optional in-app helper for dark theme and Minimal icons</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{apk_url}}" rel="noopener">Download DoomsdayTheme.apk</a>
+        </div>
+        <p class="mt small"><a href="{{base}}installation/">Installation steps</a></p>
+      </article>
+      <article class="card card-accent" aria-labelledby="opt-b">
+        <span class="tag">Option B</span>
+        <h3 id="opt-b">Full Pixel setup</h3>
+        <p>Download three files into one folder, then run the script with your phone connected over USB. Adds the four-page D-O-O-M home screen.</p>
+        <ul class="ticks">
+          <li>Pixel with Pixel Launcher (verified on Pixel 10 / Android 17)</li>
+          <li>Windows, macOS or Linux computer with Python 3.8+, and a USB cable</li>
+        </ul>
+        <ul class="muted">
+          <li><a href="{{apk_url}}" rel="noopener">DoomsdayTheme.apk</a></li>
+          <li><a href="{{script_py}}" rel="noopener">doomsday_setup.py</a></li>
+          <li><a href="{{script_bat}}" rel="noopener">doomsday_setup.bat</a> (Windows launcher)</li>
+        </ul>
+        <p class="mt small"><a href="{{base}}pixel-setup/">Full Pixel setup guide</a></p>
+      </article>
+    </div>
+    <p class="mt muted">Prefer to browse every file? Open the <a href="{{releases_latest}}" rel="noopener">latest release page</a> for release notes and all assets.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="links-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="links-title">Release notes, source and security</h2>
+    </div>
+    <div class="grid grid-3">
+      <a class="card" href="{{releases_latest}}" rel="noopener">
+        <h3>Release notes</h3>
+        <p>What changed in the latest release, hosted on GitHub.</p>
+      </a>
+      <a class="card" href="{{repo}}" rel="noopener">
+        <h3>Source code</h3>
+        <p>Read the Java source and the manifest before you install. MIT licensed.</p>
+      </a>
+      <a class="card" href="{{base}}security/">
+        <h3>Security information</h3>
+        <p>Permissions, what the helper can and cannot do, and how to report a problem.</p>
+      </a>
+    </div>
+
+    <h3 class="mt">Security notes</h3>
+    <ul class="ticks">
+      <li>Download only from the official GitHub release links on this page. Avoid APK mirrors, repacks and chat-bot downloads.</li>
+      <li>The APK declares <strong>no INTERNET permission</strong> and requires no root. That lowers risk but is not a guarantee of safety.</li>
+      <li>Play Protect may say the app is not from Google Play. That is expected for sideloaded apps; verify the checksum, then choose <strong>Install anyway</strong> only if you trust the source. Leave Play Protect on.</li>
+      <li>The accessibility helper is optional and works only during a setup run you start. Turn it off afterwards.</li>
+    </ul>
+
+    <aside class="callout callout-warn" aria-label="iPhone notice">
+      <p><strong>iPhone and iPad are not supported.</strong> An APK is an Android package; it cannot be installed on iOS.</p>
+    </aside>
+    {{> disclosure}}
+  </div>
+</section>

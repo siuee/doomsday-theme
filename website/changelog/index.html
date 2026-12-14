@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doomsday Theme Changelog — v3.1 Wallpaper Freeze Fix and v3.0 Setup</title>
+<meta name="description" content="Release history for Doomsday Theme: v3.1 fixes wallpaper freezing with a render watchdog; v3.0 adds the setup helper, D-O-O-M layout script and green icons.">
+<link rel="canonical" href="https://siuee.github.io/doomsday-theme/changelog/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#080D0A">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="author" content="siuee">
+<meta property="og:site_name" content="Doomsday Theme">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doomsday Theme Changelog — v3.1 Wallpaper Freeze Fix and v3.0 Setup">
+<meta property="og:description" content="Release history for Doomsday Theme: v3.1 fixes wallpaper freezing with a render watchdog; v3.0 adds the setup helper, D-O-O-M layout script and green icons.">
+<meta property="og:url" content="https://siuee.github.io/doomsday-theme/changelog/">
+<meta property="og:image" content="https://siuee.github.io/doomsday-theme/assets/img/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Doomsday Theme: a dark-green live wallpaper and a Pixel home screen showing the letter D.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Doomsday Theme Changelog — v3.1 Wallpaper Freeze Fix and v3.0 Setup">
+<meta name="twitter:description" content="Release history for Doomsday Theme: v3.1 fixes wallpaper freezing with a render watchdog; v3.0 adds the setup helper, D-O-O-M layout script and green icons.">
+<meta name="twitter:image" content="https://siuee.github.io/doomsday-theme/assets/img/og-1200x630.png">
+<meta name="twitter:image:alt" content="Doomsday Theme: a dark-green live wallpaper and a Pixel home screen showing the letter D.">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/img/logo-192.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/main.css">
+<noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+<script src="../assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://siuee.github.io/doomsday-theme/#website",
+      "url": "https://siuee.github.io/doomsday-theme/",
+      "name": "Doomsday Theme",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://siuee.github.io/doomsday-theme/changelog/#webpage",
+      "url": "https://siuee.github.io/doomsday-theme/changelog/",
+      "name": "Doomsday Theme Changelog — v3.1 Wallpaper Freeze Fix and v3.0 Setup",
+      "description": "Release history for Doomsday Theme: v3.1 fixes wallpaper freezing with a render watchdog; v3.0 adds the setup helper, D-O-O-M layout script and green icons.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://siuee.github.io/doomsday-theme/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://siuee.github.io/doomsday-theme/changelog/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://siuee.github.io/doomsday-theme/assets/img/og-1200x630.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-12-14"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://siuee.github.io/doomsday-theme/changelog/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://siuee.github.io/doomsday-theme/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Changelog",
+          "item": "https://siuee.github.io/doomsday-theme/changelog/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Doomsday Theme home">
+      <img src="../assets/img/logo-192.png" alt="" width="34" height="34">
+      <span>Doomsday Theme</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+          <li><a href="../features/">Features</a></li>
+          <li><a href="../screenshots/">Screenshots</a></li>
+          <li><a href="../installation/">Installation</a></li>
+          <li><a href="../pixel-setup/">Pixel setup</a></li>
+          <li><a href="../guides/">Guides</a></li>
+          <li><a class="btn btn-primary" href="../download/">Download</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><span aria-current="page">Changelog</span></li></ol></nav>
+    <h1>Changelog</h1>
+    <p class="lead">What changed in each release. Official release notes and files live on <a href="https://github.com/siuee/doomsday-theme/releases" rel="noopener">GitHub Releases</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <article aria-labelledby="v31">
+      <h2 id="v31">v3.1 <span class="tag">Latest</span></h2>
+      <p class="meta-line">Repository change dated 2026-12-12 &middot; APK 1.65 MiB (1,733,486 bytes)</p>
+      <ul>
+        <li>Fixed the wallpaper freezing: the GL view is never paused anymore.</li>
+        <li>Added a frozen-render watchdog that recovers if rendering stalls.</li>
+      </ul>
+      <p class="small muted">SHA-256: <code>5E6D161C8D431EEA963F6133356CF455501B184EA98087A7D8D9478FD1C800B4</code></p>
+    </article>
+
+    <article aria-labelledby="v30">
+      <h2 id="v30">v3.0</h2>
+      <p class="meta-line">Repository change dated 2026-12-12</p>
+      <ul>
+        <li>Added the optional setup helper (accessibility service) for dark theme and green Minimal icons.</li>
+        <li>Added the D-O-O-M home-screen layout for the Pixel Launcher, applied by the <code>doomsday_setup.py</code> / <code>.bat</code> script over USB.</li>
+        <li>Wallpaper now responds to different screen sizes.</li>
+      </ul>
+    </article>
+
+    <article aria-labelledby="initial">
+      <h2 id="initial">Earlier</h2>
+      <ul>
+        <li>First public version of the Doomsday Theme live wallpaper app.</li>
+        <li>Install troubleshooting section added to the README.</li>
+      </ul>
+    </article>
+
+    <p class="small muted">Dates come from the public Git history and may differ from the publish date of a release. The Git history is the authoritative source: <a href="https://github.com/siuee/doomsday-theme/commits/main" rel="noopener">commit log</a>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band">
+      <h2 id="cta-title">Ready to try Doomsday Theme?</h2>
+      <p>Download the 1.65 MiB APK from the official GitHub release, check its SHA-256, and set the wallpaper in a minute. Android only; iPhone cannot install APK files.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/siuee/doomsday-theme/releases/latest/download/DoomsdayTheme.apk" rel="noopener">Download APK v3.1</a>
+        <a class="btn btn-ghost" href="../installation/">Installation guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h2>Doomsday Theme</h2>
+        <p>A dark-green, Doctor Doom-inspired live wallpaper and optional Pixel customization for Android. Open-source code, no root, no INTERNET permission.</p>
+        <p><strong>Unofficial fan project.</strong> Not affiliated with, endorsed by or sponsored by Marvel or Disney.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="../features/">Features</a></li>
+          <li><a href="../screenshots/">Screenshots</a></li>
+          <li><a href="../download/">Download</a></li>
+          <li><a href="../changelog/">Changelog</a></li>
+          <li><a href="../about/">About</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="../installation/">Installation</a></li>
+          <li><a href="../pixel-setup/">Pixel setup</a></li>
+          <li><a href="../compatibility/">Compatibility</a></li>
+          <li><a href="../troubleshooting/">Troubleshooting</a></li>
+          <li><a href="../guides/">Guides</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/siuee/doomsday-theme">GitHub repository</a></li>
+          <li><a href="https://github.com/siuee/doomsday-theme/releases">Releases</a></li>
+          <li><a href="https://github.com/siuee/doomsday-theme/blob/main/LICENSE">License (MIT, code)</a></li>
+          <li><a href="https://github.com/siuee/doomsday-theme/blob/main/NOTICE.md">NOTICE (artwork)</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../security/">Security</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p>Source code is released under the MIT License. The wallpaper artwork is <strong>not</strong> covered by that license; see <a href="https://github.com/siuee/doomsday-theme/blob/main/NOTICE.md">NOTICE.md</a>. &ldquo;Marvel&rdquo;, &ldquo;Doctor Doom&rdquo;, &ldquo;Avengers&rdquo; and related names and imagery belong to their respective owners.</p>
+      <p>v3.1 &middot; 1.65 MiB &middot; Android 8.1+ &middot; No ads, no accounts, no tracking on this website.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

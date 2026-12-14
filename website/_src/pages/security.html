@@ -1,0 +1,63 @@
+---
+slug: security
+crumb: Security
+title: Doomsday Theme Security — Permissions, Helper Scope and Reporting
+description: Honest security notes for Doomsday Theme: no INTERNET permission, what the accessibility helper and exported provider can do, checksums, signing and private reporting.
+priority: 0.6
+nav:
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Security</h1>
+    <p class="lead">A sideloaded personalization app deserves plain answers about what it can and cannot do. This page states them without marketing.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <h2 id="verified">Verified from the source</h2>
+    <ul class="ticks">
+      <li>The manifest declares <strong>no INTERNET permission</strong> and no other <code>uses-permission</code> entry.</li>
+      <li>No storage, photo, contact, SMS, location or camera permission.</li>
+      <li>Requires the live-wallpaper feature and OpenGL ES 2.0; touchscreen is optional.</li>
+      <li>No root is used or needed.</li>
+    </ul>
+
+    <aside class="callout callout-warn">
+      <p><strong>Do not over-read &ldquo;no INTERNET&rdquo;.</strong> It reduces remote data-exfiltration risk from this package, but it is not a complete security guarantee. Local misuse, accessibility abuse or a future build could change the picture. Check the release you install.</p>
+    </aside>
+
+    <h2 id="components">Components worth knowing</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Component</th><th scope="col">What it does</th><th scope="col">Consideration</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wallpaper service</th><td>System-bound live wallpaper; supplies Doom-green wallpaper colors.</td><td>Bound by the system only.</td></tr>
+          <tr><th scope="row">Setup helper (accessibility)</th><td>Reads window content and performs taps during a setup run you start.</td><td>Optional. Accessibility services are powerful; enable it only for setup and switch it off afterwards.</td></tr>
+          <tr><th scope="row">Layout provider</th><td>Serves a temporary home-layout XML to the Pixel Launcher.</td><td>Exported so the launcher can read it. Another app that reads it could learn which launchable apps were chosen for the letters, similar to what launcher-querying apps can already see.</td></tr>
+          <tr><th scope="row">PC script</th><td>Uses <code>adb</code> over USB debugging to install, theme and reset the layout.</td><td>The risk is which computer you authorize, not this script specifically. Revoke authorizations afterwards.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="trust">Installation trust checklist</h2>
+    <ol>
+      <li>Download only from the official <a href="{{releases}}" rel="noopener">GitHub Releases</a> page or the links on the <a href="{{base}}download/">download page</a>.</li>
+      <li><a href="{{base}}guides/verify-checksums/">Verify the SHA-256</a>. v3.1: <code>{{sha256}}</code></li>
+      <li>Inspect the source at the matching tag if you can.</li>
+      <li>If Play Protect warns about an unknown developer, read it and decide. Never disable Play Protect permanently.</li>
+      <li>Enable the accessibility helper only if you want automated Settings taps; disable it afterwards.</li>
+      <li>After PC setup, revoke USB debugging authorizations if you no longer need them.</li>
+    </ol>
+
+    <h2 id="signing">Signing</h2>
+    <p>Release APKs are signed with a maintainer-held keystore. A development keystore with a well-known password may exist for local builds; it is not production secret material. Android will not upgrade an app over a copy signed with a different key.</p>
+
+    <h2 id="report">Reporting a vulnerability</h2>
+    <p>Please do not open a public issue for security-sensitive reports. Use a <a href="{{advisory_url}}" rel="noopener">private security advisory</a> if available, or contact <a href="https://github.com/siuee" rel="noopener">@siuee</a> on GitHub. Include the affected version or APK SHA-256, device and Android version, steps to reproduce, and impact. The project aims to acknowledge reports within 7 days.</p>
+    <p>The full policy is in <a href="{{security_md_url}}" rel="noopener">SECURITY.md</a>.</p>
+
+    {{> disclosure}}
+  </div>
+</section>
