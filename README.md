@@ -35,7 +35,7 @@ Home and lock screens use the **same live wallpaper**. These looping GIFs show t
   <img src="docs/home.gif" alt="Doomsday Theme home and lock screen live wallpaper animation" width="280">
 </p>
 
-*Both GIFs are the live wallpaper look. On your phone the wallpaper is the full OpenGL animation.*
+*Both GIFs are the live wallpaper look. On your phone the wallpaper is the full OpenGL animation. After installation you get effects on cloak as well*
 
 ## What you get
 
