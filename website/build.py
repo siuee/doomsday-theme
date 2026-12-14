@@ -252,6 +252,8 @@ def head_html(page, by_slug, base):
         '<meta name="referrer" content="strict-origin-when-cross-origin">',
         f'<meta http-equiv="Content-Security-Policy" content="{CSP}">',
         '<meta name="author" content="siuee">',
+        # Google Search Console URL-prefix ownership (home page is enough)
+        '<meta name="google-site-verification" content="K_kygqKs9H5vrk16TPNbf0CmurxrosB1KZoPXf_NkY0" />',
     ]
     if indexable:
         lines += [
