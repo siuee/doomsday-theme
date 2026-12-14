@@ -254,6 +254,8 @@ def head_html(page, by_slug, base):
         '<meta name="author" content="siuee">',
         # Google Search Console URL-prefix ownership (home page is enough)
         '<meta name="google-site-verification" content="K_kygqKs9H5vrk16TPNbf0CmurxrosB1KZoPXf_NkY0" />',
+        # Bing Webmaster Tools ownership
+        '<meta name="msvalidate.01" content="3441B94791B851D1E1FA76ED0E0C6826" />',
     ]
     if indexable:
         lines += [
