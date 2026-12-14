@@ -1,0 +1,5 @@
+/* Loaded only when JavaScript is disabled (via <noscript>). */
+.nav-toggle { display: none; }
+.site-nav { display: block; }
+.js-only { display: none !important; }
+.stage > img:first-child { opacity: 1; }

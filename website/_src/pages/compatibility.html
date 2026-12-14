@@ -1,0 +1,67 @@
+---
+slug: compatibility
+crumb: Compatibility
+title: Doomsday Theme Compatibility — Android Versions, Pixel and Launchers
+description: Which devices and Android versions Doomsday Theme supports: Android 8.1+ wallpaper, Android 12+ colors, Pixel Launcher layout. Verified on Pixel 10 only.
+priority: 0.7
+nav:
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Compatibility</h1>
+    <p class="lead">What works where. The wallpaper runs on Android 8.1+; the green system colors need Android 12+; the D-O-O-M layout needs a Pixel Launcher and a computer.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <aside class="callout">
+      <p><strong>Verified device: Pixel 10 on Android 17.</strong> That is the only device the project has verified. Everything else below is based on the Android version rules and the app&rsquo;s manifest, not on device testing.</p>
+    </aside>
+
+    <h2 id="matrix">Feature matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Support is by Android feature, not a tested-device list.</caption>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Needs</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Live wallpaper</th><td>Android 8.1+ (minSdk 27)</td><td>Also needs live-wallpaper support and OpenGL ES 2.0, which the app declares as required.</td></tr>
+          <tr><th scope="row">Green system colors</th><td>Android 12+</td><td>Android derives the palette from the wallpaper. You may need to pick the green swatch in Wallpaper &amp; style.</td></tr>
+          <tr><th scope="row">Dark theme and Minimal icons</th><td>Pixel &ldquo;Wallpaper &amp; style&rdquo; settings</td><td>Do it by hand, or use the optional setup helper. Verified on Pixel 10 only; other skins may not offer Icons &rarr; Minimal.</td></tr>
+          <tr><th scope="row">D-O-O-M home layout</th><td>Pixel Launcher, PC, USB debugging</td><td>Verified on Pixel 10 / Android 17. Other Pixels should work but are unverified.</td></tr>
+          <tr><th scope="row">Setup helper (accessibility)</th><td>Same as the app</td><td>Optional. Verified on Pixel 10 only. On Android 13+ you may need <em>Allow restricted settings</em>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="devices">Device families</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Device</th><th scope="col">Expected result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pixel 10, Android 17</th><td>Verified: wallpaper, colors and the full layout.</td></tr>
+          <tr><th scope="row">Other Pixels, Android 12+</th><td>Should work, including the layout; not verified.</td></tr>
+          <tr><th scope="row">Samsung, OnePlus and other launchers</th><td>Wallpaper and colors still apply; the script skips the home screen. Color behavior depends on the vendor skin.</td></tr>
+          <tr><th scope="row">Android 8.1&ndash;11</th><td>Wallpaper only. No system-wide Material You colors.</td></tr>
+          <tr><th scope="row">Android below 8.1</th><td>Not supported.</td></tr>
+          <tr><th scope="row">iPhone / iPad</th><td>Not possible. APK files cannot be installed on iOS.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="requirements">What you do not need</h2>
+    <ul class="ticks">
+      <li><strong>No root.</strong> Nothing here asks for it.</li>
+      <li><strong>No account, no network access.</strong> The APK declares no INTERNET permission.</li>
+      <li><strong>No computer</strong> for the wallpaper, colors and optional helper. A computer is needed only for the D-O-O-M layout.</li>
+    </ul>
+
+    <h2 id="performance">Performance note</h2>
+    <p>The wallpaper is rendered with OpenGL ES 2.0 in real time, which uses some battery like any animated wallpaper. Version {{version_num}} fixes a freezing issue; see the <a href="{{base}}changelog/">changelog</a>. If it stalls on your device, see <a href="{{base}}troubleshooting/">Troubleshooting</a> and report your device and Android version on <a href="{{issues}}" rel="noopener">GitHub</a>.</p>
+  </div>
+</section>
+
+{{> cta-band}}

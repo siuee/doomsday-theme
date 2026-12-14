@@ -1,0 +1,118 @@
+---
+slug: troubleshooting
+crumb: Troubleshooting
+title: Doomsday Theme Troubleshooting — Install, Colors, Icons and USB Setup
+description: Fix common Doomsday Theme problems: install blocked, Play Protect warnings, colors not green, icons not green, greyed accessibility switch, USB setup errors.
+priority: 0.7
+nav:
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Troubleshooting</h1>
+    <p class="lead">Quick fixes for install, color, icon and USB setup problems. Nothing here asks you to disable Play Protect or root your phone.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <div class="toc">
+      <ul aria-label="On this page">
+        <li><a href="#install">Install</a></li>
+        <li><a href="#appearance">Colors and icons</a></li>
+        <li><a href="#helper">Setup helper</a></li>
+        <li><a href="#usb">USB / PC script</a></li>
+      </ul>
+    </div>
+
+    <h2 id="install">Install</h2>
+    <details>
+      <summary>The install is blocked or &ldquo;app not installed&rdquo;</summary>
+      <div class="details-body">
+        <p>Allow your browser or file manager to <strong>install unknown apps</strong> (Settings &rarr; Apps &rarr; Special app access &rarr; Install unknown apps), then open the APK again. Make sure the download finished and the file is {{size_bytes}} bytes. If it still fails, delete it and download again from the <a href="{{base}}download/">download page</a>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Play Protect shows a warning</summary>
+      <div class="details-body">
+        <p>Play Protect warns about apps that do not come from Google Play. That is a &ldquo;not from the Play Store&rdquo; warning, not a malware verdict. Verify the <a href="{{base}}guides/verify-checksums/">SHA-256</a>, then choose <strong>Install anyway</strong> if you trust the official release. Do not turn Play Protect off. More in <a href="{{base}}guides/install-apk-safely/">Install an APK safely</a>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>It will not install on my phone</summary>
+      <div class="details-body">
+        <p>You need Android 8.1 or newer and a device that supports live wallpapers and OpenGL ES 2.0. iPhones and iPads cannot install APK files. See <a href="{{base}}compatibility/">Compatibility</a>.</p>
+      </div>
+    </details>
+
+    <h2 id="appearance">Colors and icons</h2>
+    <details>
+      <summary>System colors are not green</summary>
+      <div class="details-body">
+        <p>Colors from the wallpaper need Android 12+. Long-press the home screen &rarr; <strong>Wallpaper &amp; style</strong> &rarr; <strong>Colors</strong> &rarr; <strong>Wallpaper colors</strong> and pick the green swatch. Confirm Doomsday Theme is the active wallpaper. See <a href="{{base}}guides/material-you-colors/">Material You colors</a>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Icons are still colored</summary>
+      <div class="details-body">
+        <p>Long-press the home screen &rarr; Wallpaper &amp; style &rarr; <strong>Icons</strong> &rarr; <strong>Minimal</strong>. Other launchers or phone skins may not offer that option.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The wallpaper looks frozen</summary>
+      <div class="details-body">
+        <p>Update to {{version}}, which fixed a freezing issue. If it still stalls, switch to another wallpaper and back, then report your device and Android version on <a href="{{issues}}" rel="noopener">GitHub</a>.</p>
+      </div>
+    </details>
+
+    <h2 id="helper">Setup helper</h2>
+    <details>
+      <summary>The &ldquo;Doomsday setup helper&rdquo; switch is greyed out</summary>
+      <div class="details-body">
+        <p>On Android 13+ sideloaded apps start with restricted settings. Go to Settings &rarr; Apps &rarr; Doomsday Theme &rarr; the top-right menu &rarr; <strong>Allow restricted settings</strong>, then try again. Details in <a href="{{base}}guides/disable-accessibility-helper/">the helper guide</a>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>I do not want to use the helper</summary>
+      <div class="details-body">
+        <p>You do not have to. Set Settings &rarr; Display &rarr; Dark theme and Wallpaper &amp; style &rarr; Icons &rarr; Minimal by hand. If you enabled it, switch it off in Settings &rarr; Accessibility.</p>
+      </div>
+    </details>
+
+    <h2 id="usb">USB / PC script</h2>
+    <details>
+      <summary>&ldquo;No phone found&rdquo;</summary>
+      <div class="details-body">
+        <p>Check that the cable carries data (some are charge-only), that USB debugging is on, and that you tapped <strong>Allow</strong> on the phone. Try <code>adb kill-server</code>, then replug.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Device shows as &ldquo;unauthorized&rdquo;</summary>
+      <div class="details-body">
+        <p>Unplug the phone. Developer options &rarr; <strong>Revoke USB debugging authorizations</strong>. Replug and tap Allow again.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Several devices are connected</summary>
+      <div class="details-body">
+        <p>Pass the device ID: <code>python3 doomsday_setup.py --serial YOUR_ID</code>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The home screen did not change</summary>
+      <div class="details-body">
+        <p>The layout step only works with the Pixel Launcher. On Samsung, OnePlus and others the script skips it, while the wallpaper and colors still apply. See <a href="{{base}}pixel-setup/">Full Pixel setup</a>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>I want my old home screen back</summary>
+      <div class="details-body">
+        <p>Run the script with <code>--undo</code>. It restores the launcher&rsquo;s <em>default</em> layout and backed-up theme settings. It cannot guarantee your previous folders, widgets and icon positions.</p>
+      </div>
+    </details>
+
+    <aside class="callout">
+      <p><strong>Still stuck?</strong> Open an issue on <a href="{{issues}}" rel="noopener">GitHub</a> with your phone model, Android version, app version and what you tried. Report security problems privately; see <a href="{{base}}security/">Security</a>.</p>
+    </aside>
+  </div>
+</section>

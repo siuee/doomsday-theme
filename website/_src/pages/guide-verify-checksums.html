@@ -1,0 +1,48 @@
+---
+slug: guides/verify-checksums
+parent: guides
+crumb: Verify a checksum
+title: How to Verify an APK SHA-256 Checksum — Doomsday Theme Guide
+description: Check that DoomsdayTheme.apk matches the published SHA-256 hash using PowerShell, macOS or Linux terminals, or on your Android phone. Includes the v3.1 hash.
+og_type: article
+priority: 0.6
+nav: guides
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Verify a SHA-256 checksum</h1>
+    <p class="lead">A checksum is a fingerprint of a file. If yours matches the published one, you have the exact file that was published.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <h2 id="expected">Expected value for {{version}}</h2>
+    {{> sha-box}}
+    <p>File size: {{size_bytes}} bytes ({{size_mib}}). If a newer release exists, use the checksum in that release&rsquo;s notes instead. A match proves the file is the published one; it does not prove the app is safe, so also read <a href="{{base}}security/">Security</a>.</p>
+
+    <h2 id="windows">Windows (PowerShell)</h2>
+<pre><code>Get-FileHash .\DoomsdayTheme.apk -Algorithm SHA256</code></pre>
+    <p>Compare the <code>Hash</code> column to the value above. Case does not matter.</p>
+
+    <h2 id="mac-linux">macOS and Linux</h2>
+<pre><code>shasum -a 256 DoomsdayTheme.apk</code></pre>
+    <p>On many Linux systems, <code>sha256sum DoomsdayTheme.apk</code> works too.</p>
+
+    <h2 id="android">On the phone</h2>
+    <p>Some file-manager apps can show a file&rsquo;s SHA-256 in its properties. If yours cannot, verify on a computer before transferring the file to your phone. Avoid installing a random hashing app just for this.</p>
+
+    <h2 id="mismatch">If it does not match</h2>
+    <ul class="ticks no">
+      <li>Do not install the file.</li>
+      <li>Delete it and download again from the <a href="{{base}}download/">official download page</a>.</li>
+      <li>If the mismatch persists on a fresh download, report it on <a href="{{issues}}" rel="noopener">GitHub</a> and check that you are not looking at an older or newer release.</li>
+    </ul>
+
+    <p class="btn-row">
+      <a class="btn btn-primary" href="{{apk_url}}" rel="noopener">Download APK {{version}}</a>
+      <a class="btn btn-ghost" href="{{base}}guides/install-apk-safely/">Install safely</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,217 @@
+---
+slug:
+title: Doomsday Theme — Cinematic Doctor Doom-Inspired Android Live Wallpaper
+description: Transform your Android home screen with Doomsday Theme, an unofficial dark-green cinematic live wallpaper and Pixel customization experience.
+schema: home
+priority: 1.0
+nav:
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Unofficial fan project &middot; Open source &middot; No root</span>
+      <h1 id="hero-title">Doomsday <span class="accent">Theme</span></h1>
+      <p class="tagline">A cinematic, Doctor Doom-inspired live wallpaper for Android.</p>
+      <p class="lead">Dark-green atmosphere with a revolving ring, fog, embers, lightning and a flying cloak. Android 12+ turns your system colors green from the wallpaper. On a Pixel, an optional computer script lays your icons out across four pages that spell D-O-O-M.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{apk_url}}" rel="noopener">Download APK {{version}}</a>
+        <a class="btn btn-ghost" href="{{repo}}" rel="noopener">View on GitHub</a>
+        <a class="btn btn-ghost" href="{{base}}installation/">Installation guide</a>
+      </div>
+      <ul class="hero-meta" aria-label="Release facts">
+        <li>{{version}}</li>
+        <li>{{size_mib}} ({{size_bytes}} bytes)</li>
+        <li>Android 8.1+</li>
+        <li>No INTERNET permission</li>
+      </ul>
+    </div>
+    <div class="phones" role="group" aria-label="Doomsday Theme on two phones: the live wallpaper and the first D home-screen page">
+      <div class="phone">
+        <img src="{{base}}assets/img/wallpaper-preview.png" width="535" height="1200" alt="Doomsday Theme live wallpaper: a hooded, caped figure in front of a glowing green ring in a dark, rainy hall.">
+      </div>
+      <div class="phone">
+        <img src="{{base}}assets/img/home-preview.png" width="540" height="1200" alt="Pixel home screen with a large green letter D on a dark hexagon-pattern background and green lightning arcs." loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="facts-title">
+  <div class="container">
+    <h2 id="facts-title" class="visually-hidden">Release at a glance</h2>
+    <dl class="facts">
+      <div class="fact"><dt>Version</dt><dd>{{version}}</dd></div>
+      <div class="fact"><dt>APK size</dt><dd>{{size_mib}}<small>{{size_bytes}} bytes</small></dd></div>
+      <div class="fact"><dt>Requires</dt><dd>Android 8.1+<small>Live wallpaper support</small></dd></div>
+      <div class="fact"><dt>Permissions</dt><dd>No INTERNET<small>No root needed</small></dd></div>
+      <div class="fact"><dt>License</dt><dd>MIT code<small>Artwork restricted</small></dd></div>
+    </dl>
+    {{> sha-box}}
+    <p class="small muted">Always compare the checksum of the file you downloaded with this value. <a href="{{base}}guides/verify-checksums/">How to verify a checksum</a>.</p>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What it is</span>
+      <h2 id="about-title">A dark-green look for your whole phone</h2>
+      <p>Doomsday Theme is a sideloaded Android personalization app. Its core is an OpenGL live wallpaper with a Doctor Doom-style character, a slowly revolving ring and drifting embers. It also supplies a green color source so Android 12+ can derive a matching system palette.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="feature-icon" aria-hidden="true">01</div>
+        <h3>Works on its own</h3>
+        <p>The APK alone gives you the live wallpaper and, on Android 12+, green system colors. No computer, no root.</p>
+      </article>
+      <article class="card">
+        <div class="feature-icon" aria-hidden="true">02</div>
+        <h3>Optional Pixel setup</h3>
+        <p>A Python script on your computer applies the theme and builds the D-O-O-M home-screen layout over USB debugging.</p>
+      </article>
+      <article class="card">
+        <div class="feature-icon" aria-hidden="true">03</div>
+        <h3>Private by design</h3>
+        <p>The APK declares no INTERNET permission, has no accounts or ads, and its source is public so you can check it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install-paths" aria-labelledby="paths-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Choose your path</span>
+      <h2 id="paths-title">Two ways to install</h2>
+      <p>Start with the APK. Add the computer step only if you want the full D-O-O-M home screen on a Pixel.</p>
+    </div>
+    {{> install-cards}}
+  </div>
+</section>
+
+<section class="section section-alt" id="preview" aria-labelledby="preview-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Interactive preview</span>
+      <h2 id="preview-title">Explore the look in your browser</h2>
+      <p>Switch between the wallpaper and the home screen, step through the four D-O-O-M pages, tint the glow with the brand palette, or play a simple crossfade.</p>
+    </div>
+    <div class="preview" data-preview>
+      <div class="preview-phone">
+        <div class="phone">
+          <div class="stage" id="stage">
+            <img class="is-active" data-layer="wallpaper" src="{{base}}assets/img/wallpaper-preview.png" width="535" height="1200" alt="Live wallpaper preview screenshot." loading="lazy">
+            <img data-layer="home" src="{{base}}assets/img/home-preview.png" width="540" height="1200" alt="Home screen page D preview screenshot." loading="lazy">
+            <div class="stage-badge js-only" aria-hidden="true">Screenshot</div>
+          </div>
+        </div>
+      </div>
+      <div class="preview-controls js-only">
+        <p class="preview-disclaimer"><strong>Browser preview &mdash; not the live APK.</strong> Page 1 (D) and the wallpaper are screenshots. Pages 2&ndash;4 are simplified concept illustrations of the 4&times;6 icon grid, not captures.</p>
+        <fieldset class="control-group">
+          <legend>View</legend>
+          <div class="seg">
+            <button type="button" data-view="wallpaper" aria-pressed="true">Wallpaper</button>
+            <button type="button" data-view="home" aria-pressed="false">Home screen</button>
+          </div>
+        </fieldset>
+        <fieldset class="control-group">
+          <legend>D-O-O-M pages</legend>
+          <div class="seg">
+            <button type="button" class="letter-btn" data-page="0" aria-pressed="false" aria-label="Page 1, letter D">D</button>
+            <button type="button" class="letter-btn" data-page="1" aria-pressed="false" aria-label="Page 2, letter O">O</button>
+            <button type="button" class="letter-btn" data-page="2" aria-pressed="false" aria-label="Page 3, letter O">O</button>
+            <button type="button" class="letter-btn" data-page="3" aria-pressed="false" aria-label="Page 4, letter M">M</button>
+          </div>
+        </fieldset>
+        <fieldset class="control-group">
+          <legend>Palette (tints the glow)</legend>
+          <div class="swatches">
+            <button type="button" class="swatch" data-swatch="#080D0A" data-name="Obsidian" aria-pressed="false"><span class="chip chip-obsidian"></span><span class="name">Obsidian</span><span class="hex">#080D0A</span></button>
+            <button type="button" class="swatch" data-swatch="#102619" data-name="Deep Forest" aria-pressed="false"><span class="chip chip-deep-forest"></span><span class="name">Deep Forest</span><span class="hex">#102619</span></button>
+            <button type="button" class="swatch" data-swatch="#1B653B" data-name="Doom Green" aria-pressed="false"><span class="chip chip-doom-green"></span><span class="name">Doom Green</span><span class="hex">#1B653B</span></button>
+            <button type="button" class="swatch" data-swatch="#39D98A" data-name="Emerald" aria-pressed="true"><span class="chip chip-emerald"></span><span class="name">Emerald</span><span class="hex">#39D98A</span></button>
+            <button type="button" class="swatch" data-swatch="#8AAB36" data-name="App accent" aria-pressed="false"><span class="chip chip-accent"></span><span class="name">App accent</span><span class="hex">#8AAB36</span></button>
+            <button type="button" class="swatch" data-swatch="#B5C0B9" data-name="Metallic" aria-pressed="false"><span class="chip chip-metallic"></span><span class="name">Metallic</span><span class="hex">#B5C0B9</span></button>
+            <button type="button" class="swatch" data-swatch="#74837A" data-name="Fog" aria-pressed="false"><span class="chip chip-fog"></span><span class="name">Fog</span><span class="hex">#74837A</span></button>
+            <button type="button" class="swatch" data-swatch="#ECF5EF" data-name="Text" aria-pressed="false"><span class="chip chip-text"></span><span class="name">Text</span><span class="hex">#ECF5EF</span></button>
+          </div>
+        </fieldset>
+        <div class="demo-row">
+          <button type="button" class="btn btn-ghost btn-sm" data-play aria-pressed="false">Play demo</button>
+          <p class="demo-note">Simple crossfade through wallpaper &rarr; D &rarr; O &rarr; O &rarr; M. Off by default.</p>
+        </div>
+        <p class="preview-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2 id="features-title">What you get</h2>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Cinematic live wallpaper</h3>
+        <p>A revolving ring, fog, embers, lightning and a flying cloak rendered with OpenGL ES 2.0 on a dark-green plate.</p>
+      </article>
+      <article class="card">
+        <h3>Green system colors</h3>
+        <p>On Android 12+ the wallpaper supplies Doom-green colors, so menus and Quick Settings follow the theme.</p>
+      </article>
+      <article class="card">
+        <h3>D-O-O-M home layout</h3>
+        <p>Four Pixel Launcher pages spelling D, O, O, M from your own apps, applied by a script over USB.</p>
+      </article>
+      <article class="card">
+        <h3>Optional setup helper</h3>
+        <p>An accessibility helper can switch on dark theme and green Minimal icons for you, only while you run setup. Skip it and do both by hand.</p>
+      </article>
+      <article class="card">
+        <h3>No root, no INTERNET</h3>
+        <p>Nothing requires root. The manifest declares no INTERNET permission and no other permission.</p>
+      </article>
+      <article class="card">
+        <h3>Open source</h3>
+        <p>Code is MIT-licensed on GitHub. Artwork has separate restrictions described in NOTICE.md.</p>
+      </article>
+    </div>
+    <p class="mt"><a href="{{base}}features/">See every feature in detail</a></p>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Gallery</span>
+      <h2 id="gallery-title">Wallpaper and home screen</h2>
+      <p>Preview captures of the live wallpaper and the first (D) page of the home-screen layout.</p>
+    </div>
+    <div class="grid grid-2">
+      <figure class="figure shot-frame">
+        <img src="{{base}}assets/img/gallery-side-by-side.png" width="900" height="982" alt="Side by side: the live wallpaper with a caped figure and green ring on the left, and the home screen with a large letter D on the right." loading="lazy">
+        <figcaption>Live wallpaper (left) and home-screen page D (right).</figcaption>
+      </figure>
+      <figure class="figure shot-frame">
+        <img src="{{base}}assets/img/demo-preview-strip.png" width="1280" height="720" alt="Three-panel strip: wallpaper, home screen page D, and an atmospheric wallpaper crop." loading="lazy">
+        <figcaption>A still strip. This is a screenshot preview, not a screen recording.</figcaption>
+      </figure>
+    </div>
+    <p class="mt"><a href="{{base}}screenshots/">Open the full screenshots page</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="trust-title">
+  <div class="container narrow">
+    <span class="eyebrow">Trust and safety</span>
+    <h2 id="trust-title">Download from one place, verify what you get</h2>
+    <p class="muted">The only official download location is the project&rsquo;s GitHub Releases. Play Protect may warn about an app that is not from Google Play; read the warning, verify the SHA-256, and decide. Do not turn Play Protect off.</p>
+    <p><a href="{{base}}security/">Security and permissions</a> &middot; <a href="{{base}}guides/install-apk-safely/">Install an APK safely</a> &middot; <a href="{{base}}privacy/">Privacy</a></p>
+    {{> disclosure}}
+  </div>
+</section>
+
+{{> cta-band}}

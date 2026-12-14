@@ -1,0 +1,35 @@
+# Doomsday Theme
+
+> Doomsday Theme is an unofficial, open-source fan project: a dark-green, Doctor Doom-inspired live wallpaper for Android with optional Pixel customization. It is not affiliated with, endorsed by or sponsored by Marvel or Disney.
+
+Key facts (verified against the project repository):
+- Current release: v3.1. APK: DoomsdayTheme.apk, 1,733,486 bytes (about 1.65 MiB).
+- SHA-256: 5E6D161C8D431EEA963F6133356CF455501B184EA98087A7D8D9478FD1C800B4
+- Live wallpaper requires Android 8.1+ (minSdk 27). Green system colors from the wallpaper require Android 12+.
+- The full D-O-O-M home-screen layout (four Pixel Launcher pages spelling D, O, O, M) needs a computer, USB debugging and the Pixel Launcher. The APK alone does not rearrange the home screen.
+- No root. The APK declares no INTERNET permission and no other permissions. The accessibility setup helper is optional.
+- Only verified device: Pixel 10 on Android 17.
+- Code is MIT-licensed. Artwork is not covered by MIT; see NOTICE.md.
+- iPhone/iOS cannot install the APK.
+- Official downloads only: https://github.com/siuee/doomsday-theme/releases/latest
+
+## Pages
+- [Home](https://siuee.github.io/doomsday-theme/): overview, interactive browser preview (not the live APK)
+- [Download](https://siuee.github.io/doomsday-theme/download/): official APK link, version, size, SHA-256
+- [Installation](https://siuee.github.io/doomsday-theme/installation/): APK-only setup
+- [Pixel setup](https://siuee.github.io/doomsday-theme/pixel-setup/): PC script and D-O-O-M layout
+- [Compatibility](https://siuee.github.io/doomsday-theme/compatibility/): Android versions and devices
+- [Screenshots](https://siuee.github.io/doomsday-theme/screenshots/)
+- [Features](https://siuee.github.io/doomsday-theme/features/)
+- [Troubleshooting](https://siuee.github.io/doomsday-theme/troubleshooting/)
+- [Changelog](https://siuee.github.io/doomsday-theme/changelog/)
+- [Privacy](https://siuee.github.io/doomsday-theme/privacy/)
+- [Security](https://siuee.github.io/doomsday-theme/security/)
+- [About](https://siuee.github.io/doomsday-theme/about/)
+- [Guides](https://siuee.github.io/doomsday-theme/guides/): install an APK safely, verify checksums, Material You colors, disable the accessibility helper
+
+## Source
+- [GitHub repository](https://github.com/siuee/doomsday-theme)
+- [Releases](https://github.com/siuee/doomsday-theme/releases)
+- [NOTICE.md](https://github.com/siuee/doomsday-theme/blob/main/NOTICE.md)
+- [SECURITY.md](https://github.com/siuee/doomsday-theme/blob/main/SECURITY.md)

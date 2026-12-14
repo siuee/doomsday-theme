@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Pixel Setup — D-O-O-M Home Screen Layout via USB</title>
+<meta name="description" content="Apply the Doomsday Theme D-O-O-M home-screen layout on a Pixel using a PC script over USB debugging. Requirements, steps, options and undo.">
+<link rel="canonical" href="https://siuee.github.io/doomsday-theme/pixel-setup/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#080D0A">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="author" content="siuee">
+<meta property="og:site_name" content="Doomsday Theme">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Full Pixel Setup — D-O-O-M Home Screen Layout via USB">
+<meta property="og:description" content="Apply the Doomsday Theme D-O-O-M home-screen layout on a Pixel using a PC script over USB debugging. Requirements, steps, options and undo.">
+<meta property="og:url" content="https://siuee.github.io/doomsday-theme/pixel-setup/">
+<meta property="og:image" content="https://siuee.github.io/doomsday-theme/assets/img/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Doomsday Theme: a dark-green live wallpaper and a Pixel home screen showing the letter D.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Full Pixel Setup — D-O-O-M Home Screen Layout via USB">
+<meta name="twitter:description" content="Apply the Doomsday Theme D-O-O-M home-screen layout on a Pixel using a PC script over USB debugging. Requirements, steps, options and undo.">
+<meta name="twitter:image" content="https://siuee.github.io/doomsday-theme/assets/img/og-1200x630.png">
+<meta name="twitter:image:alt" content="Doomsday Theme: a dark-green live wallpaper and a Pixel home screen showing the letter D.">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/img/logo-192.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/main.css">
+<noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+<script src="../assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://siuee.github.io/doomsday-theme/#website",
+      "url": "https://siuee.github.io/doomsday-theme/",
+      "name": "Doomsday Theme",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://siuee.github.io/doomsday-theme/pixel-setup/#webpage",
+      "url": "https://siuee.github.io/doomsday-theme/pixel-setup/",
+      "name": "Full Pixel Setup — D-O-O-M Home Screen Layout via USB",
+      "description": "Apply the Doomsday Theme D-O-O-M home-screen layout on a Pixel using a PC script over USB debugging. Requirements, steps, options and undo.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://siuee.github.io/doomsday-theme/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://siuee.github.io/doomsday-theme/pixel-setup/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://siuee.github.io/doomsday-theme/assets/img/og-1200x630.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-12-14"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://siuee.github.io/doomsday-theme/pixel-setup/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://siuee.github.io/doomsday-theme/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pixel setup",
+          "item": "https://siuee.github.io/doomsday-theme/pixel-setup/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Doomsday Theme home">
+      <img src="../assets/img/logo-192.png" alt="" width="34" height="34">
+      <span>Doomsday Theme</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+          <li><a href="../features/">Features</a></li>
+          <li><a href="../screenshots/">Screenshots</a></li>
+          <li><a href="../installation/">Installation</a></li>
+          <li><a href="../pixel-setup/" aria-current="page">Pixel setup</a></li>
+          <li><a href="../guides/">Guides</a></li>
+          <li><a class="btn btn-primary" href="../download/">Download</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><span aria-current="page">Pixel setup</span></li></ol></nav>
+    <h1>Full Pixel setup: the D-O-O-M layout</h1>
+    <p class="lead">Four home-screen pages whose icons spell D, O, O, M. Android will not let an app rearrange your home screen, so a script on your computer does it over a USB cable.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <aside class="callout callout-warn">
+      <p><strong>This resets your home screen.</strong> Icon positions, folders and widgets on the Pixel Launcher home screen are rebuilt. Your apps and their data are not touched. <code>--undo</code> restores the launcher&rsquo;s <em>default</em> layout, not necessarily the exact arrangement you had.</p>
+    </aside>
+
+    <h2 id="requirements">Requirements</h2>
+    <ul class="ticks">
+      <li>A Pixel phone using the <strong>Pixel Launcher</strong>. Verified on a Pixel 10 running Android 17; other Pixels should work but are unverified.</li>
+      <li>A Windows, macOS or Linux computer with <a href="https://www.python.org/downloads/" rel="noopener">Python 3.8+</a> (on Windows tick <em>Add python.exe to PATH</em>).</li>
+      <li>A data-capable USB cable (some cables are charge-only).</li>
+      <li>Three files in one folder: <code>DoomsdayTheme.apk</code>, <code>doomsday_setup.py</code>, <code>doomsday_setup.bat</code> from the <a href="../download/">download page</a>.</li>
+    </ul>
+    <p>No root is needed. Non-Pixel launchers (Samsung, OnePlus and others) are skipped for the layout step; the wallpaper and colors still apply.</p>
+
+    <h2 id="phone">Step 1: prepare the phone</h2>
+    <ol class="steps">
+      <li><h3>Enable developer options</h3><p>Settings &rarr; About phone &rarr; tap <strong>Build number</strong> 7 times. Enter your PIN if asked.</p></li>
+      <li><h3>Turn on USB debugging</h3><p>Settings &rarr; System &rarr; Developer options &rarr; <strong>USB debugging</strong>.</p></li>
+      <li><h3>Connect and authorize</h3><p>Plug in the phone, set USB mode to <strong>File transfer</strong> if asked, unlock it, and tap <strong>Allow</strong> on the &ldquo;Allow USB debugging?&rdquo; prompt. Tick <em>Always allow from this computer</em> only on your own computer.</p></li>
+    </ol>
+
+    <h2 id="computer">Step 2: run the script</h2>
+    <ol class="steps">
+      <li><h3>Start it</h3><p>Windows: double-click <code>doomsday_setup.bat</code>. macOS/Linux: run this in the folder:</p>
+<pre><code>python3 doomsday_setup.py</code></pre></li>
+      <li><h3>Let it fetch adb if needed</h3><p>If Google&rsquo;s <code>adb</code> tool is missing, the script offers to download it from Google into the folder. Type <code>Y</code> to accept.</p></li>
+      <li><h3>Confirm the reset</h3><p>When asked, type <code>YES</code> to reset the home screen. Keep the phone unlocked; the script never asks for or types your PIN.</p></li>
+      <li><h3>Wait about a minute</h3><p>It installs the app, turns on dark theme and the green palette, sets the wallpaper, builds the layout, then asks the app&rsquo;s helper to re-apply green Minimal icons. Do not touch the phone while it taps through Settings. When it prints <strong>All done</strong>, unplug.</p></li>
+    </ol>
+
+    <h2 id="options">Script options</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--grid 4x6</code></th><td>Home grid size. Default is the Pixel default.</td></tr>
+          <tr><th scope="row"><code>--no-layout</code></th><td>Apply theme and wallpaper only; skip the home screen.</td></tr>
+          <tr><th scope="row"><code>--serial ID</code></th><td>Choose a device when several are connected.</td></tr>
+          <tr><th scope="row"><code>--yes</code></th><td>Skip the confirmation question.</td></tr>
+          <tr><th scope="row"><code>--undo</code></th><td>Restore the launcher&rsquo;s default layout and backed-up theme settings.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="layout">What the layout looks like</h2>
+    <ul>
+      <li>Grid: 4 columns &times; 6 rows (the Pixel default). The top row stays free for the date/weather widget.</li>
+      <li>Four pages: <strong>D</strong>, <strong>O</strong>, <strong>O</strong>, <strong>M</strong>, built from your own apps &mdash; user-installed apps first, then system apps, alphabetically. About 44 apps are used.</li>
+      <li>Dock: Phone, Messages, your default browser and Camera.</li>
+    </ul>
+
+    <h2 id="afterwards">Afterwards</h2>
+    <ul class="ticks">
+      <li>If some icons are still colored: long-press the home screen &rarr; Wallpaper &amp; style &rarr; Icons &rarr; Minimal.</li>
+      <li>Optionally revoke access: Developer options &rarr; <strong>Revoke USB debugging authorizations</strong>, and turn USB debugging off.</li>
+      <li>Turn off <strong>Doomsday setup helper</strong> in Accessibility if you no longer need it.</li>
+      <li>Problems? See <a href="../troubleshooting/">Troubleshooting</a>.</li>
+    </ul>
+    <p class="small muted">The script may write a local <code>doomsday_backup.json</code> next to itself with your previous settings, used by <code>--undo</code>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band">
+      <h2 id="cta-title">Ready to try Doomsday Theme?</h2>
+      <p>Download the 1.65 MiB APK from the official GitHub release, check its SHA-256, and set the wallpaper in a minute. Android only; iPhone cannot install APK files.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/siuee/doomsday-theme/releases/latest/download/DoomsdayTheme.apk" rel="noopener">Download APK v3.1</a>
+        <a class="btn btn-ghost" href="../installation/">Installation guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h2>Doomsday Theme</h2>
+        <p>A dark-green, Doctor Doom-inspired live wallpaper and optional Pixel customization for Android. Open-source code, no root, no INTERNET permission.</p>
+        <p><strong>Unofficial fan project.</strong> Not affiliated with, endorsed by or sponsored by Marvel or Disney.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="../features/">Features</a></li>
+          <li><a href="../screenshots/">Screenshots</a></li>
+          <li><a href="../download/">Download</a></li>
+          <li><a href="../changelog/">Changelog</a></li>
+          <li><a href="../about/">About</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="../installation/">Installation</a></li>
+          <li><a href="../pixel-setup/">Pixel setup</a></li>
+          <li><a href="../compatibility/">Compatibility</a></li>
+          <li><a href="../troubleshooting/">Troubleshooting</a></li>
+          <li><a href="../guides/">Guides</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/siuee/doomsday-theme">GitHub repository</a></li>
+          <li><a href="https://github.com/siuee/doomsday-theme/releases">Releases</a></li>
+          <li><a href="https://github.com/siuee/doomsday-theme/blob/main/LICENSE">License (MIT, code)</a></li>
+          <li><a href="https://github.com/siuee/doomsday-theme/blob/main/NOTICE.md">NOTICE (artwork)</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../security/">Security</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p>Source code is released under the MIT License. The wallpaper artwork is <strong>not</strong> covered by that license; see <a href="https://github.com/siuee/doomsday-theme/blob/main/NOTICE.md">NOTICE.md</a>. &ldquo;Marvel&rdquo;, &ldquo;Doctor Doom&rdquo;, &ldquo;Avengers&rdquo; and related names and imagery belong to their respective owners.</p>
+      <p>v3.1 &middot; 1.65 MiB &middot; Android 8.1+ &middot; No ads, no accounts, no tracking on this website.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

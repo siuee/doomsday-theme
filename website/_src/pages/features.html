@@ -1,0 +1,90 @@
+---
+slug: features
+crumb: Features
+title: Doomsday Theme Features — Live Wallpaper, Green Colors, D-O-O-M Layout
+description: Everything Doomsday Theme does: OpenGL live wallpaper, Android 12+ green system colors, optional setup helper, Pixel D-O-O-M layout, no root, no INTERNET permission.
+priority: 0.8
+nav: features
+---
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <h1>Features</h1>
+    <p class="lead">What the app does, what needs a computer, and what it deliberately does not do.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="toc">
+      <ul aria-label="On this page">
+        <li><a href="#wallpaper">Wallpaper</a></li>
+        <li><a href="#colors">Colors</a></li>
+        <li><a href="#helper">Setup helper</a></li>
+        <li><a href="#layout">D-O-O-M layout</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card" id="wallpaper">
+        <h2>Cinematic live wallpaper</h2>
+        <p>A dark-green scene with a Doctor Doom-style character, a slowly revolving ring, fog, drifting embers, lightning and a flying cloak, drawn in real time with OpenGL ES 2.0. It responds to different screen sizes. Version {{version_num}} added a watchdog against frozen rendering.</p>
+      </article>
+      <article class="card" id="colors">
+        <h2>Green system colors</h2>
+        <p>The wallpaper provides Doom-green wallpaper colors, so on Android 12+ menus, Quick Settings and other Material You surfaces follow the theme. Pick the green swatch under Wallpaper &amp; style if Android chose another.</p>
+      </article>
+      <article class="card" id="helper">
+        <h2>Optional setup helper</h2>
+        <p>An accessibility service that can switch on dark theme and choose Icons &rarr; Minimal for you. It acts only during a setup run you start, and you can switch it off afterwards. Prefer manual? Both settings take under a minute by hand.</p>
+      </article>
+      <article class="card" id="layout">
+        <h2>D-O-O-M home layout</h2>
+        <p>On a Pixel, a script for Windows, macOS or Linux rebuilds the home screen as four pages spelling D, O, O, M using your own apps, with a Phone/Messages/browser/Camera dock. Needs a computer, USB debugging and the Pixel Launcher.</p>
+      </article>
+      <article class="card" id="privacy">
+        <h2>No INTERNET permission</h2>
+        <p>The manifest declares no permissions at all, including no INTERNET. There are no accounts or ads. This reduces risk, but it is not a complete security guarantee; see <a href="{{base}}security/">Security</a>.</p>
+      </article>
+      <article class="card" id="open">
+        <h2>Open source</h2>
+        <p>Code is MIT-licensed and available on <a href="{{repo}}" rel="noopener">GitHub</a>. The wallpaper artwork is not covered by the MIT license; see <a href="{{notice_url}}" rel="noopener">NOTICE.md</a>.</p>
+      </article>
+    </div>
+
+    <h2 id="limits" class="mt">What it cannot do</h2>
+    <div class="grid grid-2">
+      <div>
+        <ul class="ticks no">
+          <li>Rearrange your home screen without a computer</li>
+          <li>Change system sounds. No official Marvel audio is used or included</li>
+          <li>Run on iPhone or iPad</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="ticks no">
+          <li>Replace launchers other than Pixel Launcher for the layout step</li>
+          <li>Guarantee identical results on every Android skin</li>
+          <li>Restore your exact old layout with <code>--undo</code> (it restores launcher defaults)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="mt">Palette</h2>
+    <p class="muted">The site and the app share a restrained green palette.</p>
+    <div class="swatches" role="list" aria-label="Brand palette">
+      <div class="swatch" role="listitem"><span class="chip chip-obsidian"></span><span class="name">Obsidian</span><span class="hex">#080D0A</span></div>
+      <div class="swatch" role="listitem"><span class="chip chip-deep-forest"></span><span class="name">Deep Forest</span><span class="hex">#102619</span></div>
+      <div class="swatch" role="listitem"><span class="chip chip-doom-green"></span><span class="name">Doom Green</span><span class="hex">#1B653B</span></div>
+      <div class="swatch" role="listitem"><span class="chip chip-emerald"></span><span class="name">Emerald</span><span class="hex">#39D98A</span></div>
+      <div class="swatch" role="listitem"><span class="chip chip-accent"></span><span class="name">App accent</span><span class="hex">#8AAB36</span></div>
+      <div class="swatch" role="listitem"><span class="chip chip-metallic"></span><span class="name">Metallic</span><span class="hex">#B5C0B9</span></div>
+      <div class="swatch" role="listitem"><span class="chip chip-fog"></span><span class="name">Fog</span><span class="hex">#74837A</span></div>
+      <div class="swatch" role="listitem"><span class="chip chip-text"></span><span class="name">Text</span><span class="hex">#ECF5EF</span></div>
+    </div>
+  </div>
+</section>
+
+{{> cta-band}}
