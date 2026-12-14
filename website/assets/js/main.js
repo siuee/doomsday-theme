@@ -90,7 +90,7 @@
     });
   }
 
-  /* ---------- Browser preview (live-wallpaper stills; not the live APK) ---------- */
+  /* ---------- Browser preview (live-wallpaper loops; not the live APK) ---------- */
   function initPreview() {
     var root = doc.querySelector("[data-preview]");
     if (!root) return;
@@ -102,11 +102,24 @@
     var viewBtns = root.querySelectorAll("[data-view]");
     var swatches = root.querySelectorAll("[data-swatch]");
     var playBtn = root.querySelector("[data-play]");
-    var wallpaperImg = stage.querySelector('[data-layer="wallpaper"]');
-    var homeImg = stage.querySelector('[data-layer="home"]');
+    var wallpaperLayer = stage.querySelector('[data-layer="wallpaper"]');
+    var homeLayer = stage.querySelector('[data-layer="home"]');
 
-    var layers = { wallpaper: wallpaperImg, home: homeImg };
+    var layers = { wallpaper: wallpaperLayer, home: homeLayer };
     var state = { view: "wallpaper" };
+
+    function syncPlayback() {
+      Object.keys(layers).forEach(function (k) {
+        var el = layers[k];
+        if (!el || el.tagName !== "VIDEO") return;
+        if (k === state.view) {
+          var playPromise = el.play();
+          if (playPromise && playPromise.catch) playPromise.catch(function () {});
+        } else {
+          el.pause();
+        }
+      });
+    }
 
     function render(message) {
       Object.keys(layers).forEach(function (k) {
@@ -115,10 +128,11 @@
       Array.prototype.forEach.call(viewBtns, function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === state.view));
       });
-      badge.textContent = "Still frame";
+      if (badge) badge.textContent = "Live loop";
+      syncPlayback();
       var text = state.view === "wallpaper"
-        ? "Browser preview — not the live APK. Still from the animated live wallpaper."
-        : "Browser preview — not the live APK. Home/lock use this same live wallpaper (still frame).";
+        ? "Browser preview — not the live APK. Live wallpaper loop A."
+        : "Browser preview — not the live APK. Home/lock use this same live wallpaper loop.";
       if (status) status.textContent = message || text;
     }
 
@@ -127,7 +141,7 @@
       render();
     }
 
-    /* Demo loop: crossfade between the two wallpaper stills. Off by default. */
+    /* Demo loop: alternate between the two wallpaper loops. Off by default. */
     var seq = ["wallpaper", "home"];
     var idx = 0;
     var timer = null;
@@ -136,14 +150,14 @@
       idx = (idx + 1) % seq.length;
       state.view = seq[idx];
       render(state.view === "wallpaper"
-        ? "Demo playing: wallpaper frame."
-        : "Demo playing: home/lock frame (same live wallpaper).");
+        ? "Demo playing: wallpaper loop."
+        : "Demo playing: home/lock loop (same live wallpaper).");
     }
     function play() {
       if (timer) return;
-      timer = window.setInterval(step, 3200);
+      timer = window.setInterval(step, 6400);
       playBtn.setAttribute("aria-pressed", "true");
-      playBtn.textContent = "Pause demo";
+      playBtn.textContent = "Pause swap";
       step();
     }
     function pause(silent) {
@@ -151,7 +165,7 @@
       window.clearInterval(timer);
       timer = null;
       playBtn.setAttribute("aria-pressed", "false");
-      playBtn.textContent = "Play demo";
+      playBtn.textContent = "Swap loops";
       if (!silent) render("Demo paused.");
     }
 

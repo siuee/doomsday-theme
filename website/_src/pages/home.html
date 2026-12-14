@@ -25,12 +25,18 @@ nav:
         <li>No INTERNET permission</li>
       </ul>
     </div>
-    <div class="phones" role="group" aria-label="Doomsday Theme live wallpaper stills as they appear on home and lock screens">
+    <div class="phones" role="group" aria-label="Doomsday Theme live wallpaper animations on home and lock screens">
       <div class="phone">
-        <img src="{{base}}assets/img/wallpaper-preview.png" width="535" height="1200" alt="Doomsday Theme live wallpaper still: silhouetted hooded figure before a glowing green Avengers-style ring in a dark hall.">
+        <video class="phone-media" autoplay muted loop playsinline poster="{{base}}assets/img/wallpaper-preview.png" width="535" height="1200" aria-label="Doomsday Theme live wallpaper loop: silhouetted hooded figure before a glowing green Avengers-style ring.">
+          <source src="{{base}}assets/video/wallpaper-loop.mp4" type="video/mp4">
+          <img src="{{base}}assets/img/wallpaper-preview.gif" width="535" height="1200" alt="Doomsday Theme live wallpaper animation.">
+        </video>
       </div>
       <div class="phone">
-        <img src="{{base}}assets/img/home-preview.png" width="540" height="1200" alt="Same live wallpaper on the home screen — animated on device; this is a still frame, not a letter-D graphic." loading="eager">
+        <video class="phone-media" autoplay muted loop playsinline poster="{{base}}assets/img/home-preview.png" width="540" height="1200" aria-label="Same live wallpaper on the home and lock screen — looping preview, not a letter-D graphic.">
+          <source src="{{base}}assets/video/home-loop.mp4" type="video/mp4">
+          <img src="{{base}}assets/img/home-preview.gif" width="540" height="1200" alt="Home and lock screen live wallpaper animation.">
+        </video>
       </div>
     </div>
   </div>
@@ -94,25 +100,29 @@ nav:
     <div class="section-head">
       <span class="eyebrow">Interactive preview</span>
       <h2 id="preview-title">Explore the look in your browser</h2>
-      <p>These stills are frames from the live wallpaper. On your phone the home and lock screens use this same animated wallpaper — not a letter-D graphic.</p>
+      <p>Both loops are the live wallpaper. Home and lock screens use this same animation — not a letter-D graphic.</p>
     </div>
     <div class="preview" data-preview>
       <div class="preview-phone">
         <div class="phone">
           <div class="stage" id="stage">
-            <img class="is-active" data-layer="wallpaper" src="{{base}}assets/img/wallpaper-preview.png" width="535" height="1200" alt="Live wallpaper still frame A." loading="lazy">
-            <img data-layer="home" src="{{base}}assets/img/home-preview.png" width="540" height="1200" alt="Live wallpaper still frame B — same wallpaper used on the home screen." loading="lazy">
-            <div class="stage-badge js-only" aria-hidden="true">Still frame</div>
+            <video class="is-active" data-layer="wallpaper" autoplay muted loop playsinline poster="{{base}}assets/img/wallpaper-preview.png" width="535" height="1200" aria-label="Live wallpaper loop A.">
+              <source src="{{base}}assets/video/wallpaper-loop.mp4" type="video/mp4">
+            </video>
+            <video data-layer="home" muted loop playsinline poster="{{base}}assets/img/home-preview.png" width="540" height="1200" aria-label="Live wallpaper loop B — same wallpaper on home and lock.">
+              <source src="{{base}}assets/video/home-loop.mp4" type="video/mp4">
+            </video>
+            <div class="stage-badge js-only" aria-hidden="true">Live loop</div>
           </div>
         </div>
       </div>
       <div class="preview-controls js-only">
-        <p class="preview-disclaimer"><strong>Browser preview &mdash; not the live APK.</strong> Stills from the animated live wallpaper. The wallpaper moves on device; these images are frozen frames for preview.</p>
+        <p class="preview-disclaimer"><strong>Browser preview &mdash; not the live APK.</strong> Looping clips of the live wallpaper. On your phone you get the full OpenGL animation.</p>
         <fieldset class="control-group">
           <legend>View</legend>
           <div class="seg">
-            <button type="button" data-view="wallpaper" aria-pressed="true">Wallpaper frame</button>
-            <button type="button" data-view="home" aria-pressed="false">Home / lock frame</button>
+            <button type="button" data-view="wallpaper" aria-pressed="true">Wallpaper loop</button>
+            <button type="button" data-view="home" aria-pressed="false">Home / lock loop</button>
           </div>
         </fieldset>
         <fieldset class="control-group">
@@ -129,8 +139,8 @@ nav:
           </div>
         </fieldset>
         <div class="demo-row">
-          <button type="button" class="btn btn-ghost btn-sm" data-play aria-pressed="false">Play demo</button>
-          <p class="demo-note">Crossfade between the two live-wallpaper stills. Off by default.</p>
+          <button type="button" class="btn btn-ghost btn-sm" data-play aria-pressed="false">Swap loops</button>
+          <p class="demo-note">Alternates between the two live-wallpaper loops. Off by default.</p>
         </div>
         <p class="preview-status" role="status" aria-live="polite"></p>
       </div>
@@ -179,16 +189,16 @@ nav:
     <div class="section-head">
       <span class="eyebrow">Gallery</span>
       <h2 id="gallery-title">Live wallpaper preview</h2>
-      <p>Stills from the animated wallpaper. Home and lock screens use this same look — not a letter-D graphic.</p>
+      <p>Both looping previews of the live wallpaper. Home and lock screens use this same look — not a letter-D graphic.</p>
     </div>
     <div class="grid grid-2">
       <figure class="figure shot-frame">
-        <img src="{{base}}assets/img/gallery-side-by-side.png" width="900" height="982" alt="Two live wallpaper stills side by side: silhouetted figure before a glowing green ring." loading="lazy">
-        <figcaption>Two still frames from the live wallpaper (home and lock use the same animation).</figcaption>
+        <img src="{{base}}assets/img/wallpaper-preview.gif" width="360" height="636" alt="Animated live wallpaper loop: silhouetted figure before a glowing green ring." loading="lazy">
+        <figcaption>Live wallpaper loop (GIF).</figcaption>
       </figure>
       <figure class="figure shot-frame">
-        <img src="{{base}}assets/img/demo-preview-strip.png" width="1280" height="720" alt="Three-panel strip of live wallpaper stills for preview." loading="lazy">
-        <figcaption>Still strip for preview. On device the wallpaper is animated.</figcaption>
+        <img src="{{base}}assets/img/home-preview.gif" width="360" height="636" alt="Animated home and lock screen live wallpaper loop." loading="lazy">
+        <figcaption>Home / lock loop (GIF) — same wallpaper.</figcaption>
       </figure>
     </div>
     <p class="mt"><a href="{{base}}screenshots/">Open the full screenshots page</a></p>

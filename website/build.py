@@ -216,6 +216,8 @@ def jsonld(page, by_slug):
             "url": SITE,
             "image": OG_IMAGE,
             "screenshot": [
+                SITE + "assets/img/wallpaper-preview.gif",
+                SITE + "assets/img/home-preview.gif",
                 SITE + "assets/img/wallpaper-preview.png",
                 SITE + "assets/img/home-preview.png",
             ],

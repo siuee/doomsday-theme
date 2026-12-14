@@ -23,21 +23,19 @@ Unofficial fan project. **Not affiliated with Marvel or Disney.**
 
 ## See it
 
-Home and lock screens use the **same live wallpaper** (animated on device). These are still frames for preview — not a letter-D graphic.
+Home and lock screens use the **same live wallpaper**. These looping GIFs show the motion (cloak, fog, glow) — not a letter-D graphic.
 
-| Live wallpaper frame | Home / lock frame |
+| Live wallpaper loop | Home / lock loop |
 |---|---|
-| ![Doomsday live wallpaper on Android](docs/wallpaper.png) | ![Same live wallpaper on the home screen](docs/home.png) |
+| ![Doomsday live wallpaper loop](docs/wallpaper.gif) | ![Same live wallpaper on home and lock](docs/home.gif) |
 
 <p align="center">
-  <img src="media/screenshots/wallpaper-and-home-side-by-side.png" alt="Side-by-side stills of the Doomsday Theme live wallpaper" width="720">
+  <img src="docs/wallpaper.gif" alt="Doomsday Theme live wallpaper animation — wind, fog, and green glow" width="280">
+  &nbsp;
+  <img src="docs/home.gif" alt="Doomsday Theme home and lock screen live wallpaper animation" width="280">
 </p>
 
-<p align="center">
-  <img src="media/demo-screenshot-preview.png" alt="Preview strip of Doomsday Theme live wallpaper stills — animated on device; not a screen recording" width="720">
-</p>
-
-*Preview images are stills from the live wallpaper. On your phone the wallpaper is animated.*
+*Both GIFs are the live wallpaper look. On your phone the wallpaper is the full OpenGL animation.*
 
 ## What you get
 

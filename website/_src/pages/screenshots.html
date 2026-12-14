@@ -2,7 +2,7 @@
 slug: screenshots
 crumb: Screenshots
 title: Doomsday Theme Screenshots — Live Wallpaper Preview
-description: Preview stills of the Doomsday Theme dark-green Doctor Doom-inspired live wallpaper used on Android home and lock screens.
+description: Animated previews of the Doomsday Theme dark-green Doctor Doom-inspired live wallpaper used on Android home and lock screens.
 priority: 0.8
 nav: screenshots
 ---
@@ -10,7 +10,7 @@ nav: screenshots
   <div class="container">
     {{breadcrumb}}
     <h1>Screenshots</h1>
-    <p class="lead">Stills from the live wallpaper. Your home and lock screens use this same animated wallpaper — not a letter-D graphic. On the phone it moves (ring, fog, embers, lightning, cloak).</p>
+    <p class="lead">Looping previews of the live wallpaper. Your home and lock screens use this same animation — not a letter-D graphic. On the phone it moves (ring, fog, embers, lightning, cloak).</p>
   </div>
 </section>
 
@@ -18,29 +18,35 @@ nav: screenshots
   <div class="container">
     <div class="grid grid-2">
       <figure class="figure shot-frame">
-        <img class="shot-portrait" src="{{base}}assets/img/wallpaper-preview.png" width="535" height="1200" alt="Live wallpaper still: hooded silhouetted figure before a glowing green ring in a dark hall." loading="lazy">
-        <figcaption><strong>Live wallpaper.</strong> The animated version adds a revolving ring, fog, embers, lightning and a flying cloak.</figcaption>
+        <video class="shot-portrait phone-media" autoplay muted loop playsinline poster="{{base}}assets/img/wallpaper-preview.png" width="535" height="1200" aria-label="Live wallpaper loop: hooded silhouetted figure before a glowing green ring.">
+          <source src="{{base}}assets/video/wallpaper-loop.mp4" type="video/mp4">
+          <img class="shot-portrait" src="{{base}}assets/img/wallpaper-preview.gif" width="535" height="1200" alt="Live wallpaper animation.">
+        </video>
+        <figcaption><strong>Live wallpaper.</strong> Looping preview of the cloak, fog and green glow.</figcaption>
       </figure>
       <figure class="figure shot-frame">
-        <img class="shot-portrait" src="{{base}}assets/img/home-preview.png" width="540" height="1200" alt="Second live wallpaper still — the same wallpaper shown on the home screen." loading="lazy">
-        <figcaption><strong>Home / lock screen.</strong> Same live wallpaper as the lock screen; this is another still frame, not a custom letter-D image.</figcaption>
+        <video class="shot-portrait phone-media" autoplay muted loop playsinline poster="{{base}}assets/img/home-preview.png" width="540" height="1200" aria-label="Home and lock screen live wallpaper loop.">
+          <source src="{{base}}assets/video/home-loop.mp4" type="video/mp4">
+          <img class="shot-portrait" src="{{base}}assets/img/home-preview.gif" width="540" height="1200" alt="Home and lock screen live wallpaper animation.">
+        </video>
+        <figcaption><strong>Home / lock screen.</strong> Same live wallpaper — not a custom letter-D image.</figcaption>
       </figure>
     </div>
 
-    <h2 class="mt">Side by side</h2>
-    <figure class="figure shot-frame">
-      <img src="{{base}}assets/img/gallery-side-by-side.png" width="900" height="982" alt="Two live wallpaper still frames shown next to each other." loading="lazy">
-      <figcaption>Two frames from the live wallpaper preview.</figcaption>
-    </figure>
-
-    <h2 class="mt">Preview strip</h2>
-    <figure class="figure shot-frame">
-      <img src="{{base}}assets/img/demo-preview-strip.png" width="1280" height="720" alt="A three-panel strip of live wallpaper stills." loading="lazy">
-      <figcaption>Still preview strip. It is not a screen recording.</figcaption>
-    </figure>
+    <h2 class="mt">GIF previews</h2>
+    <div class="grid grid-2">
+      <figure class="figure shot-frame">
+        <img class="shot-portrait" src="{{base}}assets/img/wallpaper-preview.gif" width="360" height="636" alt="Animated GIF of the Doomsday Theme live wallpaper." loading="lazy">
+        <figcaption>Wallpaper GIF loop.</figcaption>
+      </figure>
+      <figure class="figure shot-frame">
+        <img class="shot-portrait" src="{{base}}assets/img/home-preview.gif" width="360" height="636" alt="Animated GIF of the same wallpaper on home and lock." loading="lazy">
+        <figcaption>Home / lock GIF loop.</figcaption>
+      </figure>
+    </div>
 
     <h2 class="mt">Try it in the browser</h2>
-    <p class="muted">The <a href="{{base}}#preview">interactive preview</a> on the home page switches between wallpaper stills and tints the glow. It is a browser preview, not the live APK.</p>
+    <p class="muted">The <a href="{{base}}#preview">interactive preview</a> on the home page switches between both live loops and tints the glow. It is a browser preview, not the live APK.</p>
     {{> disclosure}}
   </div>
 </section>
