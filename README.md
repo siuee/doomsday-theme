@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/readme-hero.png" alt="Doomsday Theme hero: phone mockups showing the dark-green Doctor Doom-inspired live wallpaper and Pixel home screen" width="100%">
+  <img src="media/readme-hero.png" alt="Doomsday Theme hero: phone mockups showing the dark-green Doctor Doom-inspired live wallpaper on home and lock screens" width="100%">
 </p>
 
 # Doomsday Theme
@@ -23,19 +23,21 @@ Unofficial fan project. **Not affiliated with Marvel or Disney.**
 
 ## See it
 
-| Live wallpaper | Home screen |
+Home and lock screens use the **same live wallpaper** (animated on device). These are still frames for preview — not a letter-D graphic.
+
+| Live wallpaper frame | Home / lock frame |
 |---|---|
-| ![Doomsday live wallpaper on Android](docs/wallpaper.png) | ![Pixel home screen with Doomsday Theme](docs/home.png) |
+| ![Doomsday live wallpaper on Android](docs/wallpaper.png) | ![Same live wallpaper on the home screen](docs/home.png) |
 
 <p align="center">
-  <img src="media/screenshots/wallpaper-and-home-side-by-side.png" alt="Side-by-side wallpaper and home screen screenshots of Doomsday Theme" width="720">
+  <img src="media/screenshots/wallpaper-and-home-side-by-side.png" alt="Side-by-side stills of the Doomsday Theme live wallpaper" width="720">
 </p>
 
 <p align="center">
-  <img src="media/demo-screenshot-preview.png" alt="Screenshot preview strip of Doomsday Theme wallpaper and home screen — not a live screen recording" width="720">
+  <img src="media/demo-screenshot-preview.png" alt="Preview strip of Doomsday Theme live wallpaper stills — animated on device; not a screen recording" width="720">
 </p>
 
-*Preview images are real app screenshots. A labeled screenshot strip is shown until a device screen recording is published.*
+*Preview images are stills from the live wallpaper. On your phone the wallpaper is animated.*
 
 ## What you get
 

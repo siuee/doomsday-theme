@@ -37,7 +37,7 @@ PARTIALS = SRC / "partials"
 SITE = "https://siuee.github.io/doomsday-theme/"
 REPO = "https://github.com/siuee/doomsday-theme"
 OG_IMAGE = SITE + "assets/img/og-1200x630.png"
-OG_ALT = "Doomsday Theme: a dark-green live wallpaper and a Pixel home screen showing the letter D."
+OG_ALT = "Doomsday Theme: dark-green Doctor Doom-inspired live wallpaper for Android home and lock screens."
 DEFAULT_LASTMOD = "2026-12-14"
 
 VARS = {

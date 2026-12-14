@@ -209,7 +209,7 @@ Social preview image (1280×640, original art); alt text on all images; a `CITAT
 
 ## 9. Image search plan
 - File names: `doctor-doom-live-wallpaper-android-ring.png`, `doomsday-theme-pixel-home-screen-doom-layout.png`, `doomsday-theme-green-material-you-quick-settings.png`.
-- Alt text states what's visible, plus one natural keyword. Example: "Pixel home screen with app icons arranged to spell the letter D on a dark-green Doctor Doom live wallpaper".
+- Alt text states what's visible, plus one natural keyword. Example: "Dark-green Doctor Doom-inspired Android live wallpaper on a phone home screen".
 - Provide the existing `docs/wallpaper.png` and `docs/home.png` at fixed URLs. Add: lock-screen shot, Quick Settings green palette shot, a 4-page layout strip (D, O, O, M), and a short looping preview.
 - Use original screenshots only. The wallpaper art is restricted and AI-generated, so reuse by others needs permission. Mark the license next to the gallery.
 - Caption each image with the device/Android version it was captured on (currently Pixel 10 / Android 17).

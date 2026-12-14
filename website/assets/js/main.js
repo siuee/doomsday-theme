@@ -90,37 +90,7 @@
     });
   }
 
-  /* ---------- Browser preview (not the live APK) ---------- */
-  var LETTERS = {
-    D: ["111.", "1..1", "1..1", "1..1", "111."],
-    O: [".11.", "1..1", "1..1", "1..1", ".11."],
-    M: ["1..1", "1111", "1111", "1..1", "1..1"]
-  };
-
-  function buildConcept(letter) {
-    var el = doc.createElement("div");
-    el.className = "concept";
-    el.setAttribute("aria-hidden", "true");
-    var grid = doc.createElement("div");
-    grid.className = "concept-grid";
-    var widget = doc.createElement("div");
-    widget.className = "concept-widget";
-    grid.appendChild(widget);
-    LETTERS[letter].forEach(function (row) {
-      row.split("").forEach(function (c) {
-        var cell = doc.createElement("span");
-        cell.className = "concept-cell " + (c === "1" ? "on" : "off");
-        grid.appendChild(cell);
-      });
-    });
-    var dock = doc.createElement("div");
-    dock.className = "concept-dock";
-    for (var i = 0; i < 4; i++) dock.appendChild(doc.createElement("span"));
-    el.appendChild(grid);
-    el.appendChild(dock);
-    return el;
-  }
-
+  /* ---------- Browser preview (live-wallpaper stills; not the live APK) ---------- */
   function initPreview() {
     var root = doc.querySelector("[data-preview]");
     if (!root) return;
@@ -130,48 +100,25 @@
     var status = root.querySelector(".preview-status");
     var phoneWrap = root.querySelector(".preview-phone");
     var viewBtns = root.querySelectorAll("[data-view]");
-    var pageBtns = root.querySelectorAll("[data-page]");
     var swatches = root.querySelectorAll("[data-swatch]");
     var playBtn = root.querySelector("[data-play]");
     var wallpaperImg = stage.querySelector('[data-layer="wallpaper"]');
     var homeImg = stage.querySelector('[data-layer="home"]');
 
-    var layers = {
-      wallpaper: wallpaperImg,
-      "page-0": homeImg,
-      "page-1": buildConcept("O"),
-      "page-2": buildConcept("O"),
-      "page-3": buildConcept("M")
-    };
-    ["page-1", "page-2", "page-3"].forEach(function (k) {
-      stage.insertBefore(layers[k], badge);
-    });
-
-    var PAGE_NAMES = ["D", "O", "O", "M"];
-    var state = { view: "wallpaper", page: 0 };
+    var layers = { wallpaper: wallpaperImg, home: homeImg };
+    var state = { view: "wallpaper" };
 
     function render(message) {
-      var active = state.view === "wallpaper" ? "wallpaper" : "page-" + state.page;
       Object.keys(layers).forEach(function (k) {
-        layers[k].classList.toggle("is-active", k === active);
+        layers[k].classList.toggle("is-active", k === state.view);
       });
       Array.prototype.forEach.call(viewBtns, function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === state.view));
       });
-      Array.prototype.forEach.call(pageBtns, function (b) {
-        var on = state.view === "home" && Number(b.getAttribute("data-page")) === state.page;
-        b.setAttribute("aria-pressed", String(on));
-      });
-      var text;
-      if (state.view === "wallpaper") {
-        text = "Browser preview — not the live APK. Screenshot of the live wallpaper.";
-      } else if (state.page === 0) {
-        text = "Browser preview — not the live APK. Screenshot of home page 1 (D).";
-      } else {
-        text = "Browser preview — not the live APK. Concept illustration of home page " +
-          (state.page + 1) + " (" + PAGE_NAMES[state.page] + "), not a screenshot.";
-      }
-      badge.textContent = state.view === "wallpaper" || state.page === 0 ? "Screenshot" : "Concept illustration";
+      badge.textContent = "Still frame";
+      var text = state.view === "wallpaper"
+        ? "Browser preview — not the live APK. Still from the animated live wallpaper."
+        : "Browser preview — not the live APK. Home/lock use this same live wallpaper (still frame).";
       if (status) status.textContent = message || text;
     }
 
@@ -179,24 +126,18 @@
       state.view = view;
       render();
     }
-    function setPage(page) {
-      state.view = "home";
-      state.page = page;
-      render();
-    }
 
-    /* Demo loop (crossfade through wallpaper, D, O, O, M). Off by default. */
-    var seq = [["wallpaper", 0], ["home", 0], ["home", 1], ["home", 2], ["home", 3]];
+    /* Demo loop: crossfade between the two wallpaper stills. Off by default. */
+    var seq = ["wallpaper", "home"];
     var idx = 0;
     var timer = null;
 
     function step() {
       idx = (idx + 1) % seq.length;
-      state.view = seq[idx][0];
-      state.page = seq[idx][1];
+      state.view = seq[idx];
       render(state.view === "wallpaper"
-        ? "Demo playing: wallpaper."
-        : "Demo playing: home page " + (state.page + 1) + " (" + PAGE_NAMES[state.page] + ").");
+        ? "Demo playing: wallpaper frame."
+        : "Demo playing: home/lock frame (same live wallpaper).");
     }
     function play() {
       if (timer) return;
@@ -218,12 +159,6 @@
       b.addEventListener("click", function () {
         pause(true);
         setView(b.getAttribute("data-view"));
-      });
-    });
-    Array.prototype.forEach.call(pageBtns, function (b) {
-      b.addEventListener("click", function () {
-        pause(true);
-        setPage(Number(b.getAttribute("data-page")));
       });
     });
     Array.prototype.forEach.call(swatches, function (b) {

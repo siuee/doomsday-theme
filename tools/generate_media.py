@@ -89,6 +89,8 @@ def main() -> None:
     for path in (MEDIA, SOCIAL, PROMO, WEBIMG, SHOTS):
         path.mkdir(parents=True, exist_ok=True)
 
+    # Both frames are live-wallpaper stills. Home screen uses the same wallpaper
+    # (not a letter-D graphic). docs/home.png is a second animated-frame still.
     wall = Image.open(ROOT / "docs" / "wallpaper.png").convert("RGBA")
     home = Image.open(ROOT / "docs" / "home.png").convert("RGBA")
     icon = Image.open(ROOT / "res" / "drawable-nodpi" / "ic_launcher.png").convert("RGBA")
@@ -145,7 +147,7 @@ def main() -> None:
     )
     hd.text(
         (72, 340),
-        "APK works alone · Full D-O-O-M layout needs a PC",
+        "Same live wallpaper on home & lock · APK alone",
         font=try_font(22, False),
         fill=SILVER,
     )
@@ -243,14 +245,14 @@ def main() -> None:
 
     strip = Image.new("RGB", (1280, 720), OBSIDIAN)
     frames = [wall, home, wall]
-    labels = ["Wallpaper", "Home screen (D page)", "Atmosphere"]
+    labels = ["Live wallpaper", "Home / lock (same wallpaper)", "Atmosphere"]
     for i, (fr, lab) in enumerate(zip(frames, labels)):
         x = 40 + i * 410
         strip.paste(fr.resize((360, 640), Image.Resampling.LANCZOS), (x, 40))
         ImageDraw.Draw(strip).text((x, 690), lab, font=try_font(18, True), fill=SILVER)
     ImageDraw.Draw(strip).text(
         (40, 10),
-        "Doomsday Theme — screenshot preview (not a live screen recording)",
+        "Doomsday Theme — live wallpaper stills (animated on device; not a screen recording)",
         font=try_font(20, True),
         fill=FOG,
     )
