@@ -9,9 +9,9 @@ Repository: `siuee/doomsday-theme` · Website (after Pages): <https://siuee.gith
 
 ## 0. Review and merge
 
-- [ ] Review the changes on `feature/doomsday-growth-engine` (README redesign, docs, website, workflows, tools).
+- [x] Review the changes on `feature/doomsday-growth-engine` (README redesign, docs, website, workflows, tools).
   Nothing in it is merged yet. Check in particular `docs/ARTWORK_REVIEW.md`.
-- [ ] If the branch is not yet on GitHub, push it (normal push, no force) and open a pull request:
+- [x] If the branch is not yet on GitHub, push it (normal push, no force) and open a pull request:
 
   ```bash
   git push -u origin feature/doomsday-growth-engine
@@ -20,35 +20,35 @@ Repository: `siuee/doomsday-theme` · Website (after Pages): <https://siuee.gith
     --body "See CHANGELOG.md [Unreleased]."
   ```
 
-- [ ] Confirm the **CI** workflow passes on the PR (Actions tab). If it fails, run locally:
+- [x] Confirm the **CI** workflow passes on the PR (Actions tab). If it fails, run locally:
   `python -m py_compile doomsday_setup.py tools/*.py tools/growth/*.py website/build.py`, `python website/build.py`,
   `python tools/growth/check_links.py`, `python tools/growth/validate_metadata.py`.
-- [ ] Merge the PR when satisfied (squash or merge commit; your choice).
+- [x] Merge the PR when satisfied (squash or merge commit; your choice). *(PR #3 merged to main.)*
 
 ## 1. Enable GitHub Pages (needed before the website exists)
 
 The workflow `.github/workflows/pages.yml` deploys `website/` but **cannot enable Pages itself**.
 
-- [ ] Web UI: **Settings > Pages > Build and deployment > Source: GitHub Actions**, or CLI:
+- [x] Web UI: **Settings > Pages > Build and deployment > Source: GitHub Actions**, or CLI:
 
   ```bash
   gh api -X POST repos/siuee/doomsday-theme/pages -f build_type=workflow
   ```
 
   (If Pages already exists the call returns an error; use `-X PUT` instead.)
-- [ ] Run the workflow: **Actions > Deploy website to GitHub Pages > Run workflow** (or push a change under `website/**`
+- [x] Run the workflow: **Actions > Deploy website to GitHub Pages > Run workflow** (or push a change under `website/**`
   to `main`), or:
 
   ```bash
   gh workflow run pages.yml --repo siuee/doomsday-theme --ref main
   ```
 
-- [ ] Open <https://siuee.github.io/doomsday-theme/> and check: home page, `/download/`, `/sitemap.xml`, `/robots.txt`,
+- [x] Open <https://siuee.github.io/doomsday-theme/> and check: home page, `/download/`, `/sitemap.xml`, `/robots.txt`,
   and a deliberately wrong URL (the 404 page). Page deployment can take a few minutes.
 
 ## 2. Set the homepage URL (only after the site loads)
 
-- [ ] ```bash
+- [x] ```bash
   gh repo edit siuee/doomsday-theme --homepage "https://siuee.github.io/doomsday-theme/"
   ```
 
@@ -58,15 +58,18 @@ The workflow `.github/workflows/pages.yml` deploys `website/` but **cannot enabl
 
 There is no supported API for this; it is a web-UI step.
 
-- [ ] **Settings > General > Social preview > Edit > Upload an image** and choose
+- [x] **Settings > General > Social preview > Edit > Upload an image** and choose
   `media/social/github-social-preview.png` (1280x640). Confirm the preview by pasting the repo URL into a chat app.
   Note: the image shows the wallpaper artwork; see [ARTWORK_REVIEW.md](../ARTWORK_REVIEW.md).
 
 ## 4. Search engines
 
-- [ ] **Google Search Console**: verify the site and submit the sitemap. Step by step in
-  [SEARCH_CONSOLE_SETUP.md](SEARCH_CONSOLE_SETUP.md).
-- [ ] **Bing Webmaster Tools**: same document (you can import from Search Console).
+- [x] **Google Search Console**: URL-prefix property verified (HTML file) for
+  `https://siuee.github.io/doomsday-theme/`; sitemap `sitemap.xml` submitted (re-check status in 1–2 days if
+  "Couldn't fetch" still shows). Details in [SEARCH_CONSOLE_SETUP.md](SEARCH_CONSOLE_SETUP.md).
+- [x] **Bing Webmaster Tools**: site added; `BingSiteAuth.xml` + `msvalidate.01` meta live; sitemap imported with
+  **Success** (17 URLs). Formal ownership Verify button returned a transient Bing UI error — retry later from
+  Settings if needed; search features already working.
 - [ ] Re-check in 1-2 weeks for indexing errors. Rankings are not guaranteed and take time.
 
 ## 5. Labels
