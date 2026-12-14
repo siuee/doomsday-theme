@@ -144,7 +144,11 @@ def check_pages(cfg, rep):
     site = cfg["repo"]["site_url"]
     mcfg = cfg["metadata"]
     root = c.REPO_ROOT / "website"
-    pages = sorted(p for p in root.rglob("*.html") if "_src" not in p.parts)
+    pages = sorted(
+        p
+        for p in root.rglob("*.html")
+        if "_src" not in p.parts and not p.name.startswith("google")
+    )
     if not pages:
         rep.err("no built HTML pages found under website/")
         return set()
