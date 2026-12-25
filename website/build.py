@@ -354,6 +354,7 @@ FOOTER = """<footer class="site-footer">
     <div class="footer-legal">
       <p>Source code is released under the MIT License. The wallpaper artwork is <strong>not</strong> covered by that license; see <a href="{notice_url}">NOTICE.md</a>. &ldquo;Marvel&rdquo;, &ldquo;Doctor Doom&rdquo;, &ldquo;Avengers&rdquo; and related names and imagery belong to their respective owners.</p>
       <p>{version} &middot; {size_mib} &middot; Android 8.1+ &middot; No ads, no accounts, no tracking on this website.</p>
+      <p>Made by <a href="https://portfolio-tan-three-15.vercel.app/">Sudip Koirala</a>.</p>
     </div>
   </div>
 </footer>"""
